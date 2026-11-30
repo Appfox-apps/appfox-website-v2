@@ -36,8 +36,37 @@ const nextConfig: NextConfig = {
   // apex. Query strings are appended by Next. Fragments never reach the server;
   // browsers reattach them. `/` is its own rule because `/:path*` does not
   // match the root on every Next version.
+  //
+  // Mintlify builds canonical, og:url, and sitemap URLs as
+  // {legacyHost}{basePath}/... when its project has no canonical set, so the
+  // old host also receives paths that already start with the base path. Strip
+  // it before the catch-all so they do not become {basePath}{basePath}/...
+  // The doubled path on the apex (from links already shared or indexed) gets
+  // the same 301 back to the single base path.
   async redirects() {
     const docsRedirects = activeDocsSites.flatMap((docsSite) => [
+      {
+        source: docsSite.basePath,
+        has: [{ type: "host" as const, value: docsSite.legacyHost }],
+        destination: `${docsConfig.canonicalOrigin}${docsSite.basePath}`,
+        statusCode: 301 as const,
+      },
+      {
+        source: `${docsSite.basePath}/:path*`,
+        has: [{ type: "host" as const, value: docsSite.legacyHost }],
+        destination: `${docsConfig.canonicalOrigin}${docsSite.basePath}/:path*`,
+        statusCode: 301 as const,
+      },
+      {
+        source: `${docsSite.basePath}${docsSite.basePath}`,
+        destination: docsSite.basePath,
+        statusCode: 301 as const,
+      },
+      {
+        source: `${docsSite.basePath}${docsSite.basePath}/:path*`,
+        destination: `${docsSite.basePath}/:path*`,
+        statusCode: 301 as const,
+      },
       {
         source: "/",
         has: [{ type: "host" as const, value: docsSite.legacyHost }],
