@@ -49,7 +49,7 @@ const FAQ_LINKS = [
 const PRICING_LINKS = [
   { label: "Order Editing & Upsell", detail: "Free plan · paid from $19/mo", href: "/pricing/order-editing", app: "order-editing" },
   { label: "Subscription", detail: "Free for now · every feature", href: "/pricing/subscription", app: "subscription" },
-  { label: "Product Bundles", detail: "Free to start", href: "/pricing/product-bundles", app: "product-bundles" },
+  { label: "Product Bundles", detail: "Free, then from $9.99/mo", href: "/pricing/product-bundles", app: "product-bundles" },
 ].filter((link) => isAppPublic(link.app));
 
 const COMPARE_GROUPS = [

@@ -279,8 +279,8 @@ export function BundlesAlternativePage({ slug }: { slug: string }) {
         </section>
 
         <CtaBand
-          headline={`${vendor.shortName} alternative, on a free install`}
-          body="Volume discounts, mix-and-match, BOGO, FBT, and gifts. Four reviews and no verified POS — if that is a deal-breaker, the table above says so."
+          headline={`${vendor.shortName} alternative, free up to $1,000`}
+          body="Volume discounts, mix-and-match, BOGO, FBT, and gifts. Free up to $1,000 of additional revenue over the last 30 days, then $9.99 or $29.99. Four reviews and no verified POS. If that is a deal-breaker, the table above says so."
           primaryHref={bundlesApp.installUrl}
           secondaryLabel="All bundle apps compared"
           secondaryHref="/product-bundles/compare"
