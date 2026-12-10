@@ -55,14 +55,14 @@ export const routeMeta = {
   featuresProductBundles: pageMetadata({
     title: "Product Bundles App Features for Shopify",
     description:
-      "Unlimited bundles, volume discounts, BOGO offers, and mix-and-match deals. Theme-friendly Shopify 2.0 widgets, bundle analytics. Free to start.",
+      "Volume discounts, BOGO offers, mix-and-match, and theme-friendly widgets. Free up to $1,000 of additional revenue a month. Paid plans from $9.99/mo.",
     path: "/features/product-bundles",
   }),
   pricing: pageMetadata({
     title: "Pricing - Appfox Apps for Shopify",
     description: isAppHidden("order-editing")
-      ? "Pricing for every Appfox app: Subscription is free for now with every feature included, and Product Bundles is free to install."
-      : "Pricing for every Appfox app: Order Editing & Upsell from $0 with paid plans from $19/mo, and Appfox Subscription free for now with every feature included.",
+      ? "Pricing for every Appfox app: Subscription is free for now with every feature included. Product Bundles is free up to $1,000 of additional revenue a month, then $9.99 or $29.99."
+      : "Pricing for every Appfox app: Order Editing from $0 with paid plans from $19/mo, Subscription free for now, and Product Bundles free up to $1,000 of additional revenue a month.",
     path: "/pricing",
   }),
   pricingOrderEditing: pageMetadata({
@@ -78,9 +78,9 @@ export const routeMeta = {
     path: "/pricing/subscription",
   }),
   pricingProductBundles: pageMetadata({
-    title: "Product Bundles Pricing - Free to Start for Shopify",
+    title: "Product Bundles Pricing - $0, $9.99, or $29.99/mo",
     description:
-      "Appfox Product Bundles is free to install with unlimited bundles, volume discounts, and analytics. Upgrade as your bundle program grows.",
+      "Free up to $1,000 of additional bundle revenue a month. Growth is $9.99/mo or $69.99/year. Scale is $29.99/mo or $179.99/year. 10-day trial on paid plans.",
     path: "/pricing/product-bundles",
   }),
   vs: pageMetadata({

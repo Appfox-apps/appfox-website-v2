@@ -177,8 +177,8 @@ export default function ComparisonHubPage() {
           headline="However you compare it, every Appfox app starts at $0"
           body={
             showOrderEditing
-              ? "Order Editing's free plan never expires. Subscription is free for now. Product Bundles is free, no limits. Five-minute setups, no cards required."
-              : "Subscription is free for now. Product Bundles is free, no limits. Five-minute setups, no cards required."
+              ? "Order Editing's free plan never expires. Subscription is free for now. Product Bundles is free up to $1,000 of additional revenue a month, then $9.99 or $29.99."
+              : "Subscription is free for now. Product Bundles is free up to $1,000 of additional revenue a month, then $9.99 or $29.99. No card required to install."
           }
           primaryLabel={showOrderEditing ? "Get Order Editing" : "Get Subscription"}
           primaryHref={showOrderEditing ? undefined : subscriptionApp?.installUrl}

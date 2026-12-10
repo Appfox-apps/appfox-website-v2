@@ -39,7 +39,7 @@ export const bundlesFaqs: { q: string; a: string }[] = [
   },
   {
     q: "Is the free plan actually free?",
-    a: "Yes - free to install, no trial period, no credit card required. The free plan includes unlimited bundles, all bundle types, widgets, and analytics. You only upgrade when you need advanced features.",
+    a: "Yes. It is $0, and every feature is included, for up to $1,000 of additional revenue per month. Additional revenue means revenue generated through Appfox bundles. Growth is $9.99/month or $69.99/year over that. Scale is $29.99/month or $179.99/year over $10,000. Paid plans include a 10-day free trial. Stores that installed before December 2026 keep the free plan.",
   },
 ];
 
