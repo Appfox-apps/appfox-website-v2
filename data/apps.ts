@@ -70,7 +70,7 @@ export const apps: AppEntry[] = [
     shortName: "Product Bundles",
     tagline: "Boost AOV with bundles and volume discounts",
     description:
-      "Product bundles, volume discounts, quantity breaks, BOGO, and mix-and-match offers with theme-friendly widgets. Free up to $1,000 of additional revenue a month. Paid plans from $9.99/mo.",
+      "Product bundles, volume discounts, quantity breaks, BOGO, and mix-and-match offers with theme-friendly widgets. Free up to $1,000 of additional revenue over the last 30 days. Paid plans from $9.99/mo.",
     href: "/product-bundles",
     installUrl: "https://apps.shopify.com/trust-bundles",
     pricingLine: "Free, then from $9.99/mo",

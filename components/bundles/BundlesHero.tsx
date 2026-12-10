@@ -40,7 +40,7 @@ export function BundlesHero() {
           <InView className="relative z-10">
             <p className="enter-fade-rise" style={{ animationDelay: "60ms" }}>
               <span className="till inline-flex items-center rounded-lg border border-paper-edge bg-paper-raised px-3 py-1.5 text-[0.8125rem] text-marigold-700 shadow-(--shadow-card)">
-                Free up to $1,000 a month
+                Free up to $1,000 in 30 days
               </span>
             </p>
 
@@ -74,8 +74,8 @@ export function BundlesHero() {
               style={{ animationDelay: "140ms" }}
             >
               Product bundles, volume discounts, quantity breaks, BOGO, and mix-and-match - with
-              responsive widgets that match your theme. Free up to $1,000 of additional revenue a
-              month.
+              responsive widgets that match your theme. Free up to $1,000 of additional revenue
+              over the last 30 days.
             </p>
 
             <div className="enter-fade-rise mt-6" style={{ animationDelay: "220ms" }}>

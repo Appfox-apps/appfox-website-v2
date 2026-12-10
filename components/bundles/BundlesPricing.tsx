@@ -6,6 +6,7 @@ import { getApp } from "@/data/apps";
 import {
   BUNDLES_FEATURES,
   BUNDLES_GRANDFATHER_NOTE,
+  BUNDLES_PAUSE_RULE,
   bundlesPlans,
   type BundlesPlan,
 } from "@/data/bundles-pricing";
@@ -64,8 +65,7 @@ export function BundlesPlanFootnote({ detailsHref }: { detailsHref?: string }) {
   return (
     <div className="mt-10 space-y-3 text-center">
       <p className="till text-[0.8125rem] text-ink-500">
-        Additional revenue means revenue generated through Appfox bundles. Paid plans include a
-        10-day free trial. {BUNDLES_GRANDFATHER_NOTE}
+        {BUNDLES_PAUSE_RULE} Paid plans include a 10-day free trial. {BUNDLES_GRANDFATHER_NOTE}
       </p>
       {detailsHref ? (
         <p>
@@ -97,7 +97,7 @@ export function BundlesPricing() {
         <Reveal delay={80}>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink-500">
             Every plan includes the same features. Free covers up to $1,000 of additional revenue
-            a month. Growth and Scale are there when bundle revenue grows.
+            over the last 30 days. Growth and Scale are there when that revenue grows.
           </p>
         </Reveal>
 

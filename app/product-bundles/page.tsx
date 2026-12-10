@@ -18,7 +18,7 @@ const bundlesApp = getApp("product-bundles")!;
 export const metadata: Metadata = pageMetadata({
   title: "Shopify Product Bundles App - Boost AOV with Bundle Offers",
   description:
-    "Appfox Product Bundles is Built for Shopify. Volume discounts, BOGO, and mix-and-match. Free up to $1,000 of additional revenue a month. Paid plans from $9.99.",
+    "Appfox Product Bundles is Built for Shopify. Volume discounts, BOGO, and mix-and-match. Free up to $1,000 of additional revenue over the last 30 days. Paid plans from $9.99.",
   path: "/product-bundles",
 });
 
@@ -29,7 +29,7 @@ const softwareApplicationJsonLd = {
   name: bundlesApp.name,
   url: `${site.url}/product-bundles`,
   description:
-    "Appfox Product Bundles is Built for Shopify. Volume discounts, BOGO, and mix-and-match. Free up to $1,000 of additional revenue a month. Paid plans from $9.99.",
+    "Appfox Product Bundles is Built for Shopify. Volume discounts, BOGO, and mix-and-match. Free up to $1,000 of additional revenue over the last 30 days. Paid plans from $9.99.",
   award: "Built for Shopify",
   applicationCategory: "BusinessApplication",
   applicationSubCategory: "Shopify App",
@@ -97,7 +97,7 @@ export default function ProductBundlesPage() {
         <BundlesCompare />
         <CtaBand
           headline="Turn one item into three, and three into five"
-          body="Install Appfox Product Bundles and create your first bundle in about 5 minutes. Free covers up to $1,000 of additional revenue a month. Growth is $9.99 and Scale is $29.99 when that revenue grows."
+          body="Install Appfox Product Bundles and create your first bundle in about 5 minutes. Free covers up to $1,000 of additional revenue over the last 30 days. Growth is $9.99 and Scale is $29.99 when that revenue grows."
           primaryHref={bundlesApp.installUrl}
           secondaryLabel="Compare alternatives"
           secondaryHref="/product-bundles/compare"

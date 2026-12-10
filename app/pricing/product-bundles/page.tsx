@@ -19,11 +19,11 @@ const bundlesApp = getApp("product-bundles")!;
 export const bundlesPricingFaqs: { q: string; a: string }[] = [
   {
     q: "Is the free plan actually free?",
-    a: "Yes. It is $0, and every feature is included, for up to $1,000 of additional revenue per month. Additional revenue means revenue generated through Appfox bundles. No card is required to install.",
+    a: "Yes. It is $0, and every feature is included, for up to $1,000 of additional revenue over the last 30 days. Additional revenue means revenue generated through Appfox bundles. No card is required to install.",
   },
   {
     q: "What types of bundles can I create on the free plan?",
-    a: "All of them. Fixed bundles, mix-and-match, volume discounts, quantity breaks, and BOGO are on every plan, including Free. There is no cap on how many bundles you can create. The free plan covers up to $1,000 of additional revenue a month.",
+    a: "All of them. Fixed bundles, mix-and-match, volume discounts, quantity breaks, and BOGO are on every plan, including Free. There is no cap on how many bundles you can create. The free plan covers up to $1,000 of additional revenue over the last 30 days.",
   },
   {
     q: "Do bundles work with discount codes?",
@@ -31,7 +31,7 @@ export const bundlesPricingFaqs: { q: string; a: string }[] = [
   },
   {
     q: "When would I need to upgrade?",
-    a: "When additional revenue from Appfox bundles goes over $1,000 in a month, Growth is $9.99 a month or $69.99 a year (save 42%). Over $10,000, Scale is $29.99 a month or $179.99 a year (save 50%). The features stay the same. Paid plans include a 10-day free trial. Stores that installed before December 2026 keep the free plan.",
+    a: "When additional revenue from Appfox bundles goes over $1,000 in the last 30 days, Growth is $9.99 a month or $69.99 a year (save 42%). Over $10,000 in that same window, Scale is $29.99 a month or $179.99 a year (save 50%). The features stay the same. The app nudges you to upgrade at 80% and 90% of the limit. If you go over, bundles pause one week later, until you upgrade or drop back under the limit. Paid plans include a 10-day free trial. Stores that installed before December 2026 keep the free plan.",
   },
 ];
 
@@ -100,7 +100,7 @@ export default function ProductBundlesPricingPage() {
               >
                 Appfox Product Bundles
               </Link>{" "}
-              is free up to $1,000 of additional revenue a month, with every feature included.
+              is free up to $1,000 of additional revenue over the last 30 days, with every feature included.
               Growth is $9.99/month or $69.99/year. Scale is $29.99/month or $179.99/year. Weighing
               us against{" "}
               <Link
@@ -205,7 +205,7 @@ export default function ProductBundlesPricingPage() {
 
         <CtaBand
           headline="Install free, start bundling"
-          body="Free covers up to $1,000 of additional revenue a month, with every feature included. Growth is $9.99/month and Scale is $29.99/month when that revenue grows. Set up your first bundle in about 5 minutes."
+          body="Free covers up to $1,000 of additional revenue over the last 30 days, with every feature included. Growth is $9.99/month and Scale is $29.99/month when that revenue grows. Set up your first bundle in about 5 minutes."
           primaryHref={bundlesApp.installUrl}
           secondaryLabel="See all features"
           secondaryHref="/features/product-bundles"

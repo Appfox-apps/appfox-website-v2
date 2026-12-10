@@ -235,7 +235,7 @@ export default async function BlogPostPage({
             showOrderEditing
               ? "Free plan up to 50 edits per month. 5-minute setup. No card required."
               : closerApp?.slug === "product-bundles"
-                ? "Free up to $1,000 of additional revenue a month, with every feature included. Setup takes about 5 minutes."
+                ? "Free up to $1,000 of additional revenue over the last 30 days, with every feature included. Setup takes about 5 minutes."
                 : "Install free, drop the widget on your product pages, and let auto-renewal do the collecting. Free for now, with every feature included."
           }
           primaryHref={showOrderEditing ? undefined : closerApp?.installUrl}

@@ -20,7 +20,7 @@ const RULES: { title: string; mark?: string; copy: string }[] = [
     title: "Free to start, honestly",
     copy: isAppPublic("order-editing")
       ? "Both apps have free plans that never expire - Order Editing's covers 50 edits a month, Subscription's covers 50 active subscriptions. No card required to install, no per-transaction skim on your revenue."
-      : "Subscription is free for now, with every feature included. Product Bundles is free up to $1,000 of additional revenue a month, then $9.99 or $29.99. No card required to install, and neither app takes a percentage of your sales.",
+      : "Subscription is free for now, with every feature included. Product Bundles is free up to $1,000 of additional revenue over the last 30 days, then $9.99 or $29.99. No card required to install, and neither app takes a percentage of your sales.",
   },
   {
     title: "Five-minute setup, no code",

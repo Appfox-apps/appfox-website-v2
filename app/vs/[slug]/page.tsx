@@ -474,7 +474,7 @@ export default async function ComparisonPage({
             isSubscription
               ? "Free for now with every feature included - 0% transaction fees. 5-minute setup, no card required."
               : isBundles
-                ? "Free up to $1,000 of additional revenue a month, then $9.99 or $29.99. Volume discounts, mix-and-match, BOGO, FBT, and gifts. 5-minute setup."
+                ? "Free up to $1,000 of additional revenue over the last 30 days, then $9.99 or $29.99. Volume discounts, mix-and-match, BOGO, FBT, and gifts. 5-minute setup."
                 : "Free plan up to 50 edits per month. 5-minute setup. No card required."
           }
           primaryHref={appfoxApp.installUrl}

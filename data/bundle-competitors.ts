@@ -1,4 +1,5 @@
 import type { Competitor } from "./competitors";
+import { BUNDLES_PAUSE_RULE } from "./bundles-pricing";
 
 /**
  * Product Bundles comparison records.
@@ -27,19 +28,19 @@ export const bundleCompetitors: Competitor[] = [
     tagline:
       "Kaching is the category's most-reviewed bundle app, with POS, layouts, and live chat to match. Appfox Product Bundles covers the same core offer types and starts at $0.",
     framing:
-      "Kaching has the reviews and a mature widget system. Both apps are Built for Shopify. Appfox starts free up to $1,000 of additional revenue a month, then $9.99 or $29.99, and also steps up as that revenue grows.",
+      "Kaching has the reviews and a mature widget system. Both apps are Built for Shopify. Appfox starts free up to $1,000 of additional revenue over the last 30 days, then $9.99 or $29.99, and also steps up as that revenue grows.",
     metaTitle: "Kaching Alternative: Appfox Product Bundles vs Kaching (2026)",
     metaDescription:
-      "Looking for a Kaching Bundles alternative? Appfox includes volume discounts, mix-and-match, BOGO, and FBT on every plan. Free up to $1,000 of additional revenue a month, then $9.99. Kaching has 6,000+ reviews, POS, and a sales meter from $14.99/mo.",
+      "Looking for a Kaching Bundles alternative? Appfox includes volume discounts, mix-and-match, BOGO, and FBT on every plan. Free up to $1,000 of additional revenue over the last 30 days, then $9.99. Kaching has 6,000+ reviews, POS, and a sales meter from $14.99/mo.",
     intro:
-      "Kaching Bundles App & Upsells is the Shopify App Store's most-reviewed dedicated bundle app as of October 2026: 5.0 from 6,243 reviews, a Built for Shopify badge, and a listing that covers quantity breaks, fixed and mix-and-match bundles, BOGO, free gifts, progress bars, A/B testing, Shopify POS, and nine storefront languages. That depth is real, and so is the price: live stores start at $14.99/month for up to $1,000 of additional revenue, then $29.99 / $59.99 and higher Flex Billing tiers as attributed revenue grows. Appfox Product Bundles is the smaller, newer app - 5.0 from 4 reviews, seven storefront languages, POS unclear - that still ships the offer types most stores actually run (volume discounts, fixed bundles, mix-and-match, BOGO, FBT). Free up to $1,000 of additional revenue a month, then $9.99 or $29.99.",
+      "Kaching Bundles App & Upsells is the Shopify App Store's most-reviewed dedicated bundle app as of October 2026: 5.0 from 6,243 reviews, a Built for Shopify badge, and a listing that covers quantity breaks, fixed and mix-and-match bundles, BOGO, free gifts, progress bars, A/B testing, Shopify POS, and nine storefront languages. That depth is real, and so is the price: live stores start at $14.99/month for up to $1,000 of additional revenue, then $29.99 / $59.99 and higher Flex Billing tiers as attributed revenue grows. Appfox Product Bundles is the smaller, newer app - 5.0 from 4 reviews, seven storefront languages, POS unclear - that still ships the offer types most stores actually run (volume discounts, fixed bundles, mix-and-match, BOGO, FBT). Free up to $1,000 of additional revenue over the last 30 days, then $9.99 or $29.99.",
     bestFor:
       "Merchants who want volume discounts, mix-and-match, and BOGO on a flat plan rather than a percentage of the extra revenue, and who can live with a younger widget and a much smaller review base.",
     whyAppfox: [
       {
         title: "A lower starting price, then the same kind of step-up",
         description:
-          "Kaching's paid plans are the same feature set at every tier; you pay more as the app attributes more additional revenue, and bundles pause if you hit the cap. Appfox is free up to $1,000 of additional revenue a month, then $9.99 or $29.99. Features stay the same. We have not published a pause rule.",
+          `Kaching's paid plans are the same feature set at every tier; you pay more as the app attributes more additional revenue, and bundles pause if you hit the cap. Appfox is free up to $1,000, then $9.99 or $29.99. Features stay the same. ${BUNDLES_PAUSE_RULE}`,
       },
       {
         title: "The offer types most stores actually run",
@@ -54,7 +55,7 @@ export const bundleCompetitors: Competitor[] = [
       {
         title: "Predictable cost as bundles work",
         description:
-          "Kaching's help center is explicit: plans do not auto-downgrade, and hitting the monthly additional-revenue limit pauses bundles until the next cycle or an upgrade. Appfox also tiers by additional revenue: free to $1,000, then $9.99, then $29.99 over $10,000.",
+          `Kaching's help center is explicit: plans do not auto-downgrade, and hitting the monthly additional-revenue limit pauses bundles until the next cycle or an upgrade. Appfox also steps up: free to $1,000, then $9.99, then $29.99 over $10,000. ${BUNDLES_PAUSE_RULE}`,
       },
     ],
     comparison: [
@@ -79,7 +80,7 @@ export const bundleCompetitors: Competitor[] = [
     faq: [
       {
         q: "Is Appfox a real alternative to Kaching Bundles?",
-        a: "For the core job - quantity breaks, fixed bundles, mix-and-match, BOGO, and a product-page widget - yes. Kaching is ahead on reviews, POS, layout variety, progress bars, and live chat. Appfox starts cheaper: free up to $1,000 of additional revenue a month, then $9.99 or $29.99. It is not unlimited.",
+        a: "For the core job - quantity breaks, fixed bundles, mix-and-match, BOGO, and a product-page widget - yes. Kaching is ahead on reviews, POS, layout variety, progress bars, and live chat. Appfox starts cheaper: free up to $1,000 of additional revenue over the last 30 days, then $9.99 or $29.99. It is not unlimited.",
       },
       {
         q: "How does Kaching's pricing actually work?",
@@ -127,21 +128,21 @@ export const bundleCompetitors: Competitor[] = [
     shortName: "Fast Bundle",
     category: "Product Bundles & Upsells",
     tagline:
-      "Fast Bundle is a broad bundle-and-upsell suite with AI frequently-bought-together and bundle-as-product. Appfox Product Bundles does the core offers, free up to $1,000 of additional revenue a month, then $9.99 or $29.99.",
+      "Fast Bundle is a broad bundle-and-upsell suite with AI frequently-bought-together and bundle-as-product. Appfox Product Bundles does the core offers, free up to $1,000 of additional revenue over the last 30 days, then $9.99 or $29.99.",
     framing:
-      "Fast Bundle prices live stores on monthly bundle sales from $19/month. Appfox is free up to $1,000 of additional revenue a month, then $9.99 or $29.99. The question is whether you need AI recommendations and bundle-as-product.",
+      "Fast Bundle prices live stores on monthly bundle sales from $19/month. Appfox is free up to $1,000 of additional revenue over the last 30 days, then $9.99 or $29.99. The question is whether you need AI recommendations and bundle-as-product.",
     metaTitle: "Fast Bundle Alternative: Appfox Product Bundles vs Fast Bundle (2026)",
     metaDescription:
-      "Looking for a Fast Bundle alternative? Appfox covers volume discounts, mix-and-match, and BOGO. Free up to $1,000 of additional revenue a month, then $9.99. Fast Bundle adds AI FBT and bundle-as-product, from $19/mo as sales grow.",
+      "Looking for a Fast Bundle alternative? Appfox covers volume discounts, mix-and-match, and BOGO. Free up to $1,000 of additional revenue over the last 30 days, then $9.99. Fast Bundle adds AI FBT and bundle-as-product, from $19/mo as sales grow.",
     intro:
-      "Fast Bundle (FBP) is one of the broadest bundle suites on the App Store: 5.0 from 3,533 reviews, mix-and-match, fixed bundles, BOGO, Buy X Get Y, volume discounts, product add-ons, AI-powered frequently bought together, and a dedicated bundle-as-product flow. Live pricing is a sales meter - Standard plans at $19 / $49 / $139 per month tied to monthly bundle revenue, with a free tier for development stores and eligible merchants up to $500/month, and an Enterprise tier (listed around $249–$299/month) for unlimited revenue, cart detection, and POS. Appfox Product Bundles is narrower: the common offer types, theme-integrated widgets, and analytics, without AI merchandising. Free up to $1,000 of additional revenue a month, then $9.99 or $29.99.",
+      "Fast Bundle (FBP) is one of the broadest bundle suites on the App Store: 5.0 from 3,533 reviews, mix-and-match, fixed bundles, BOGO, Buy X Get Y, volume discounts, product add-ons, AI-powered frequently bought together, and a dedicated bundle-as-product flow. Live pricing is a sales meter - Standard plans at $19 / $49 / $139 per month tied to monthly bundle revenue, with a free tier for development stores and eligible merchants up to $500/month, and an Enterprise tier (listed around $249–$299/month) for unlimited revenue, cart detection, and POS. Appfox Product Bundles is narrower: the common offer types, theme-integrated widgets, and analytics, without AI merchandising. Free up to $1,000 of additional revenue over the last 30 days, then $9.99 or $29.99.",
     bestFor:
       "Stores that want mix-and-match, quantity breaks, and BOGO on a free app - and do not need Fast Bundle's AI frequently-bought-together or bundle-as-product architecture.",
     whyAppfox: [
       {
         title: "A lower entry price",
         description:
-          "Fast Bundle's live plans step up as monthly revenue generated through the app grows, from $19. Appfox is free up to $1,000 of additional revenue a month, then $9.99 or $29.99. Both step up. Theirs starts higher.",
+          "Fast Bundle's live plans step up as monthly revenue generated through the app grows, from $19. Appfox is free up to $1,000 of additional revenue over the last 30 days, then $9.99 or $29.99. Both step up. Theirs starts higher.",
       },
       {
         title: "Core offers without the suite",
@@ -179,7 +180,7 @@ export const bundleCompetitors: Competitor[] = [
     faq: [
       {
         q: "Is Fast Bundle more expensive than Appfox?",
-        a: "Often, once you leave their free or eligible tier. Fast Bundle's App Store Standard plans start at $19/month for up to $1,000 of monthly bundle sales, then $49 and $139. Appfox is $0 up to $1,000 of additional revenue a month, then $9.99 or $29.99.",
+        a: "Often, once you leave their free or eligible tier. Fast Bundle's App Store Standard plans start at $19/month for up to $1,000 of monthly bundle sales, then $49 and $139. Appfox is $0 up to $1,000 of additional revenue over the last 30 days, then $9.99 or $29.99.",
       },
       {
         q: "Does Fast Bundle do things Appfox does not?",
@@ -187,7 +188,7 @@ export const bundleCompetitors: Competitor[] = [
       },
       {
         q: "When is Fast Bundle the better choice?",
-        a: "When you want one suite for combo products, AI recommendations, add-ons, and (on Enterprise) POS - and you are comfortable paying a monthly fee tied to bundle sales. If you only need quantity breaks and mix-and-match, Appfox covers that job free up to $1,000 of additional revenue a month, then $9.99 or $29.99.",
+        a: "When you want one suite for combo products, AI recommendations, add-ons, and (on Enterprise) POS - and you are comfortable paying a monthly fee tied to bundle sales. If you only need quantity breaks and mix-and-match, Appfox covers that job free up to $1,000 of additional revenue over the last 30 days, then $9.99 or $29.99.",
       },
     ],
     whereTheyWin: [
@@ -250,7 +251,7 @@ export const bundleCompetitors: Competitor[] = [
       {
         title: "Features stay on every plan",
         description:
-          "If your program is quantity breaks plus a couple of mix-and-match boxes plus a dashboard, Bundler wants two paid tiers. Appfox includes that set on every plan. Free covers up to $1,000 of additional revenue a month, then $9.99 or $29.99. Bundler's paid plans stay a flat price, which wins if that revenue is high.",
+          "If your program is quantity breaks plus a couple of mix-and-match boxes plus a dashboard, Bundler wants two paid tiers. Appfox includes that set on every plan. Free covers up to $1,000 of additional revenue over the last 30 days, then $9.99 or $29.99. Bundler's paid plans stay a flat price, which wins if that revenue is high.",
       },
       {
         title: "A smaller surface to configure",
@@ -276,7 +277,7 @@ export const bundleCompetitors: Competitor[] = [
     faq: [
       {
         q: "Bundler has a real free plan - why would I use Appfox?",
-        a: "Bundler's free plan is strong for volume discounts, Buy X Get Y, and POS. Mix-and-match and the analytics dashboard are paid. Appfox includes those on every plan, free up to $1,000 of additional revenue a month, then $9.99 or $29.99. Pick Bundler if POS or a flat paid price matters more.",
+        a: "Bundler's free plan is strong for volume discounts, Buy X Get Y, and POS. Mix-and-match and the analytics dashboard are paid. Appfox includes those on every plan, free up to $1,000 of additional revenue over the last 30 days, then $9.99 or $29.99. Pick Bundler if POS or a flat paid price matters more.",
       },
       {
         q: "Does Bundler cost more as I sell more bundles?",
@@ -327,7 +328,7 @@ export const bundleCompetitors: Competitor[] = [
       "Simple Bundles solves kitting and inventory - component sync, 3PL, POS. Appfox Product Bundles solves the product-page offer. They overlap on mix-and-match; they are not the same job.",
     metaTitle: "Simple Bundles Alternative: Appfox Product Bundles vs Simple Bundles (2026)",
     metaDescription:
-      "Looking for a Simple Bundles alternative for storefront offers? Appfox is the product-page app, free up to $1,000 of additional revenue a month. Simple Bundles is the kitting and 3PL app. A different job.",
+      "Looking for a Simple Bundles alternative for storefront offers? Appfox is the product-page app, free up to $1,000 of additional revenue over the last 30 days. Simple Bundles is the kitting and 3PL app. A different job.",
     intro:
       "Simple Bundles & Kits (Freshly Commerce) is a Built for Shopify app rated 4.9 from 804 reviews, and merchants praise it for a reason that has little to do with widgets: it breaks a bundle into component SKUs, syncs inventory across 3PL / WMS / ERP, and prints packing slips that warehouse teams can pick. The free plan is capped at 3 bundles and 50 monthly orders; paid plans are $14 / $39 / $149 per month and add unlimited bundles, POS locations, Shopify Flow, and Hydrogen. Appfox Product Bundles is a different product - storefront offers (volume discounts, mix-and-match, BOGO) with theme widgets and analytics, free, with no published kitting or 3PL story.",
     bestFor:
@@ -377,7 +378,7 @@ export const bundleCompetitors: Competitor[] = [
       },
       {
         q: "Is Simple Bundles' free plan comparable to Appfox's?",
-        a: "No. Simple Bundles' free plan is 3 bundles and 50 monthly orders. Appfox does not cap the number of bundles. The free plan covers up to $1,000 of additional revenue a month, then $9.99 or $29.99. It also does a different job.",
+        a: "No. Simple Bundles' free plan is 3 bundles and 50 monthly orders. Appfox does not cap the number of bundles. The free plan covers up to $1,000 of additional revenue over the last 30 days, then $9.99 or $29.99. It also does a different job.",
       },
       {
         q: "When is Simple Bundles the better choice?",
@@ -419,21 +420,21 @@ export const bundleCompetitors: Competitor[] = [
     shortName: "Wide Bundles",
     category: "Quantity Breaks & Design",
     tagline:
-      "Wide Bundles sells design control: 100+ customization options and A/B tests. Appfox sells a theme-native widget, free up to $1,000 of additional revenue a month.",
+      "Wide Bundles sells design control: 100+ customization options and A/B tests. Appfox sells a theme-native widget, free up to $1,000 of additional revenue over the last 30 days.",
     framing:
-      "Wide Bundles meters live stores on additional revenue from $14.99/month and leads with 100+ design options. Appfox starts free up to $1,000 of additional revenue a month, then $9.99 or $29.99, with widgets that inherit your theme.",
+      "Wide Bundles meters live stores on additional revenue from $14.99/month and leads with 100+ design options. Appfox starts free up to $1,000 of additional revenue over the last 30 days, then $9.99 or $29.99, with widgets that inherit your theme.",
     metaTitle: "Wide Bundles Alternative: Appfox Product Bundles vs Wide Bundles (2026)",
     metaDescription:
       "Looking for a Wide Bundles alternative? Appfox starts free, with theme-native widgets for quantity breaks, mix-and-match, and BOGO. Free up to $1,000 of additional revenue, then $9.99. Wide Bundles leads on 100+ design options from $14.99/mo.",
     intro:
       "Wide Bundles (WideBundle) is a Built for Shopify quantity-break and BOGO app rated 4.9 from 320 reviews. The listing's promise is visual: 100+ customization options, A/B tests, and connectors for PageFly, GemPages, and cart-drawer apps. Live pricing is performance-based - $14.99 / $19.99 / $24.99 per month against additional-revenue caps of $500 / $1,000 / $2,000, with development stores free and a 14-day trial. Appfox Product Bundles lists the same offer family (volume discounts, mix-and-match, BOGO, fixed pricing) on a free install, with widgets that inherit the theme rather than a 100-option design surface.",
     bestFor:
-      "Merchants who want quantity breaks and BOGO without a design studio, and who are happy to let the theme do the styling. Free up to $1,000 of additional revenue a month, then $9.99 or $29.99.",
+      "Merchants who want quantity breaks and BOGO without a design studio, and who are happy to let the theme do the styling. Free up to $1,000 of additional revenue over the last 30 days, then $9.99 or $29.99.",
     whyAppfox: [
       {
         title: "A lower starting price",
         description:
-          "Wide Bundles charges live stores from $14.99/month once additional revenue crosses the listed caps. Appfox is free up to $1,000 of additional revenue a month, then $9.99 or $29.99.",
+          "Wide Bundles charges live stores from $14.99/month once additional revenue crosses the listed caps. Appfox is free up to $1,000 of additional revenue over the last 30 days, then $9.99 or $29.99.",
       },
       {
         title: "Theme-native instead of a second design system",
@@ -477,7 +478,7 @@ export const bundleCompetitors: Competitor[] = [
       },
       {
         q: "When is Wide Bundles the better choice?",
-        a: "When the widget has to look like a custom landing module, you want built-in A/B tests on design, or you already run PageFly / GemPages / a cart drawer they connect to. Pay their metered plan for that. If the theme is enough, Appfox starts at $0 up to $1,000 of additional revenue a month.",
+        a: "When the widget has to look like a custom landing module, you want built-in A/B tests on design, or you already run PageFly / GemPages / a cart drawer they connect to. Pay their metered plan for that. If the theme is enough, Appfox starts at $0 up to $1,000 of additional revenue over the last 30 days.",
       },
     ],
     whereTheyWin: [
@@ -521,7 +522,7 @@ export const bundleCompetitors: Competitor[] = [
       "Shopify Bundles is the right free tool for a fixed kit with component inventory; it does not do mix-and-match, quantity breaks, or BOGO widgets. Appfox Product Bundles starts where the native app stops.",
     metaTitle: "Shopify Bundles Alternative: Appfox Product Bundles vs Shopify Bundles (2026)",
     metaDescription:
-      "Looking for a Shopify Bundles alternative for mix-and-match or quantity breaks? The first-party app is free for fixed kits only. Appfox adds volume discounts, mix-and-match, and BOGO, free up to $1,000 of additional revenue a month.",
+      "Looking for a Shopify Bundles alternative for mix-and-match or quantity breaks? The first-party app is free for fixed kits only. Appfox adds volume discounts, mix-and-match, and BOGO, free up to $1,000 of additional revenue over the last 30 days.",
     intro:
       "Shopify Bundles is Shopify's own free app: create fixed bundles and multipacks in the admin, let customers pick component variants, and keep component inventory in sync. It is available on every Shopify plan, sells on the Online Store, Shop, POS, and headless, and needs no third-party billing. It is also narrowly scoped. The App Store listing names two bundle types (fixed, multipacks) and one pricing model (fixed pricing). The help center documents hard limits - 30 components on a fixed bundle, 3 options / 100 variants, no location-level inventory, and bundle prices that do not update when a component price changes. Merchants have rated it 2.9 from 568 reviews. Appfox Product Bundles is a third-party offer app: volume discounts, mix-and-match, BOGO, and theme widgets, free to install, with 4 reviews and none of Shopify's native admin or POS sales-channel coverage.",
     bestFor:
@@ -545,7 +546,7 @@ export const bundleCompetitors: Competitor[] = [
       {
         title: "Free to start, then a flat plan",
         description:
-          "Shopify Bundles stays free. Appfox is free up to $1,000 of additional revenue a month, then $9.99 or $29.99. The choice is still which job you need done.",
+          "Shopify Bundles stays free. Appfox is free up to $1,000 of additional revenue over the last 30 days, then $9.99 or $29.99. The choice is still which job you need done.",
       },
     ],
     comparison: [
@@ -613,21 +614,21 @@ export const bundleCompetitors: Competitor[] = [
     shortName: "Rebolt",
     category: "Product Bundles & Upsells",
     tagline:
-      "Rebolt is an older bundle-and-upsell suite with checkout and post-purchase offers. Appfox is the narrower product-page app, free up to $1,000 of additional revenue a month.",
+      "Rebolt is an older bundle-and-upsell suite with checkout and post-purchase offers. Appfox is the narrower product-page app, free up to $1,000 of additional revenue over the last 30 days.",
     framing:
-      "Rebolt is free until $300 of bundle revenue, then $19.99/month, and lists checkout and post-purchase offers Appfox does not. Appfox is free up to $1,000 of additional revenue a month, then $9.99 or $29.99.",
+      "Rebolt is free until $300 of bundle revenue, then $19.99/month, and lists checkout and post-purchase offers Appfox does not. Appfox is free up to $1,000 of additional revenue over the last 30 days, then $9.99 or $29.99.",
     metaTitle: "Rebolt Alternative: Appfox Product Bundles vs Rebolt (2026)",
     metaDescription:
       "Looking for a Rebolt alternative? Appfox is free up to $1,000 of additional revenue for product-page bundles. Rebolt adds checkout and thank-you upsells, then $19.99/mo after $300.",
     intro:
-      "Rebolt Upsell & Bundles (Bristm LLP) has been on the App Store since 2018 and is rated 4.8 from 586 reviews. The listing is a suite: fixed and mix-and-match bundles, BOGO, volume discounts, frequently bought together, free gifts, add-ons, plus checkout, cart, and post-purchase / thank-you upsells, with A/B testing and POS in Works with. Pricing is a short free runway - free until $300 of bundle revenue - then $19.99/month unlimited, or a $299/month custom-development tier. Appfox Product Bundles lists the storefront offer types (volume discounts, mix-and-match, BOGO, analytics), free up to $1,000 of additional revenue a month, then $9.99 or $29.99. It does not list checkout or post-purchase upsells, or POS.",
+      "Rebolt Upsell & Bundles (Bristm LLP) has been on the App Store since 2018 and is rated 4.8 from 586 reviews. The listing is a suite: fixed and mix-and-match bundles, BOGO, volume discounts, frequently bought together, free gifts, add-ons, plus checkout, cart, and post-purchase / thank-you upsells, with A/B testing and POS in Works with. Pricing is a short free runway - free until $300 of bundle revenue - then $19.99/month unlimited, or a $299/month custom-development tier. Appfox Product Bundles lists the storefront offer types (volume discounts, mix-and-match, BOGO, analytics), free up to $1,000 of additional revenue over the last 30 days, then $9.99 or $29.99. It does not list checkout or post-purchase upsells, or POS.",
     bestFor:
-      "Merchants who want product-page bundles and do not need Rebolt's checkout or thank-you-page offers. Free covers up to $1,000 of additional revenue a month.",
+      "Merchants who want product-page bundles and do not need Rebolt's checkout or thank-you-page offers. Free covers up to $1,000 of additional revenue over the last 30 days.",
     whyAppfox: [
       {
         title: "A longer free runway, then a flat plan",
         description:
-          "Rebolt's listing is free until $300 of bundle revenue, then $19.99/month. Appfox is free up to $1,000 of additional revenue a month, then $9.99 or $29.99. Their free runway is shorter. Ours is not unlimited.",
+          "Rebolt's listing is free until $300 of bundle revenue, then $19.99/month. Appfox is free up to $1,000 of additional revenue over the last 30 days, then $9.99 or $29.99. Their free runway is shorter. Ours is not unlimited.",
       },
       {
         title: "A storefront app, not a second upsell stack",
@@ -642,7 +643,7 @@ export const bundleCompetitors: Competitor[] = [
       {
         title: "No custom-development tier to decode",
         description:
-          "Rebolt also lists a $299/month custom-build plan. Appfox's path is install, create a bundle, and add the widget. Free up to $1,000 of additional revenue a month, then $9.99 or $29.99.",
+          "Rebolt also lists a $299/month custom-build plan. Appfox's path is install, create a bundle, and add the widget. Free up to $1,000 of additional revenue over the last 30 days, then $9.99 or $29.99.",
       },
     ],
     comparison: [
@@ -667,11 +668,11 @@ export const bundleCompetitors: Competitor[] = [
       },
       {
         q: "How does Rebolt's free tier compare to Appfox?",
-        a: "Rebolt is free until $300 of bundle revenue, then $19.99/month for the same feature list. Appfox is free up to $1,000 of additional revenue a month, then $9.99 or $29.99. Their free runway is shorter. Ours is not unlimited either.",
+        a: "Rebolt is free until $300 of bundle revenue, then $19.99/month for the same feature list. Appfox is free up to $1,000 of additional revenue over the last 30 days, then $9.99 or $29.99. Their free runway is shorter. Ours is not unlimited either.",
       },
       {
         q: "When is Rebolt the better choice?",
-        a: "When you want checkout, cart, and thank-you-page upsells in the same app as bundles, plus POS and a longer review history. That suite is why they charge after $300. If you only need a product-page quantity break or mix-and-match, Appfox starts at $0 up to $1,000 of additional revenue a month.",
+        a: "When you want checkout, cart, and thank-you-page upsells in the same app as bundles, plus POS and a longer review history. That suite is why they charge after $300. If you only need a product-page quantity break or mix-and-match, Appfox starts at $0 up to $1,000 of additional revenue over the last 30 days.",
       },
     ],
     whereTheyWin: [

@@ -320,7 +320,7 @@ export default function ProductBundlesComparePage() {
 
         <CtaBand
           headline="The offer types most stores run, free up to $1,000"
-          body="Volume discounts, mix-and-match, BOGO, FBT, gifts, A/B tests, and seven storefront languages. Free up to $1,000 of additional revenue a month, then $9.99 or $29.99. Four reviews and no verified POS. If that is a deal-breaker, the table above says so."
+          body="Volume discounts, mix-and-match, BOGO, FBT, gifts, A/B tests, and seven storefront languages. Free up to $1,000 of additional revenue over the last 30 days, then $9.99 or $29.99. Four reviews and no verified POS. If that is a deal-breaker, the table above says so."
           primaryHref={bundlesApp.installUrl}
           secondaryLabel="Product Bundles overview"
           secondaryHref="/product-bundles"
