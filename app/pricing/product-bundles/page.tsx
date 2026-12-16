@@ -6,7 +6,7 @@ import { CtaBand } from "@/components/site/CtaBand";
 import { SectionSlug } from "@/components/site/SectionSlug";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Reveal } from "@/components/ui/Reveal";
-import { BundlesPlanFootnote, BundlesPlanGrid } from "@/components/bundles/BundlesPricing";
+import { BundlesFreePlanCard } from "@/components/bundles/BundlesPricing";
 import { routeMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
 import { getApp } from "@/data/apps";
@@ -15,23 +15,23 @@ export const metadata = routeMeta.pricingProductBundles;
 
 const bundlesApp = getApp("product-bundles")!;
 
-/** The four questions merchants ask before they pick a plan. */
+/** The four questions merchants ask about an app that is free for now. */
 export const bundlesPricingFaqs: { q: string; a: string }[] = [
   {
     q: "Is the free plan actually free?",
-    a: "Yes. It is $0, and every feature is included, for up to $1,000 of additional revenue over the last 30 days. Additional revenue means revenue generated through Appfox bundles. No card is required to install.",
+    a: "Yes. Appfox Product Bundles is free for now, with every feature included. There is no monthly fee, no trial clock, and no card required to install.",
   },
   {
     q: "What types of bundles can I create on the free plan?",
-    a: "All of them. Fixed bundles, mix-and-match, volume discounts, quantity breaks, and BOGO are on every plan, including Free. There is no cap on how many bundles you can create. The free plan covers up to $1,000 of additional revenue over the last 30 days.",
+    a: "All of them. Fixed bundles, mix-and-match, volume discounts, quantity breaks, and BOGO are all included, with no cap on how many bundles you create. You also get the full widget system, A/B testing, and the analytics dashboard.",
   },
   {
     q: "Do bundles work with discount codes?",
     a: "Bundle discounts stack with most Shopify discount codes, but behavior depends on your store's settings. You control whether bundles are eligible for additional discounts through your Shopify admin. Bundle analytics show the effective discount rate on every sale.",
   },
   {
-    q: "When would I need to upgrade?",
-    a: "When additional revenue from Appfox bundles goes over $1,000 in the last 30 days, Growth is $9.99 a month or $69.99 a year (save 42%). Over $10,000 in that same window, Scale is $29.99 a month or $179.99 a year (save 50%). The features stay the same. The app nudges you to upgrade at 80% and 90% of the limit. If you go over, bundles pause one week later, until you upgrade or drop back under the limit. Paid plans include a 10-day free trial. Stores that installed before December 2026 keep the free plan.",
+    q: "Is there a paid plan?",
+    a: "Not right now. There is one plan, it is free, and it includes every feature.",
   },
 ];
 
@@ -60,7 +60,7 @@ export default function ProductBundlesPricingPage() {
               <SectionSlug
                 no="01"
                 label="PRICING"
-                caption="Appfox Product Bundles · Free, Growth, Scale"
+                caption="Appfox Product Bundles · free for now"
               />
             </div>
 
@@ -100,9 +100,8 @@ export default function ProductBundlesPricingPage() {
               >
                 Appfox Product Bundles
               </Link>{" "}
-              is free up to $1,000 of additional revenue over the last 30 days, with every feature included.
-              Growth is $9.99/month or $69.99/year. Scale is $29.99/month or $179.99/year. Weighing
-              us against{" "}
+              is free for now, with every feature included: unlimited bundles, all bundle types, and
+              full analytics. Weighing us against{" "}
               <Link
                 href="/vs/kaching-bundles"
                 className="text-brand-700 underline decoration-brand-300 underline-offset-2 transition-colors hover:decoration-brand-700"
@@ -121,21 +120,22 @@ export default function ProductBundlesPricingPage() {
           </div>
         </section>
 
-        {/* ── Three plans - sunken band ── */}
+        {/* ── Free plan card - sunken band ── */}
         <section id="plans" className="bg-paper-sunken">
           <div className="mx-auto max-w-7xl px-6 py-16 sm:px-8 sm:py-24 lg:px-10">
             <Reveal variant="none">
               <SectionSlug
                 no="02"
-                label="THE PLANS"
-                caption="Same features on every plan. The price follows additional revenue."
+                label="THE PLAN"
+                caption="One plan. Free, with every feature included."
               />
             </Reveal>
-            <h2 className="sr-only">Free, Growth, and Scale</h2>
+            <h2 className="sr-only">Free plan</h2>
 
-            <div className="mt-12">
-              <BundlesPlanGrid />
-              <BundlesPlanFootnote />
+            <div className="mt-12 flex justify-center">
+              <Reveal className="w-full max-w-xl">
+                <BundlesFreePlanCard />
+              </Reveal>
             </div>
           </div>
         </section>
@@ -205,7 +205,7 @@ export default function ProductBundlesPricingPage() {
 
         <CtaBand
           headline="Install free, start bundling"
-          body="Free covers up to $1,000 of additional revenue over the last 30 days, with every feature included. Growth is $9.99/month and Scale is $29.99/month when that revenue grows. Set up your first bundle in about 5 minutes."
+          body="Free for now, with every feature included. Unlimited bundles, all bundle types, and full analytics. Set up your first bundle in about 5 minutes."
           primaryHref={bundlesApp.installUrl}
           secondaryLabel="See all features"
           secondaryHref="/features/product-bundles"

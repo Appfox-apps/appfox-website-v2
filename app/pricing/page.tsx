@@ -49,13 +49,13 @@ const CARDS = [
   },
   {
     app: bundles,
-    priceLine: { amount: "$0", note: "to $29.99/mo" },
+    priceLine: { amount: "$0", note: "free for now" },
     summary:
-      "Free up to $1,000 of additional revenue over the last 30 days, with every feature included. Growth is $9.99/month or $69.99/year. Scale is $29.99/month or $179.99/year.",
+      "Free for now: every feature included for every store, with unlimited bundles, all bundle types, and full analytics. No plan to pick, no card required.",
     bullets: [
-      "Free - $0, up to $1,000 additional revenue over the last 30 days",
-      "Growth - $9.99/mo or $69.99/year, over $1,000",
-      "Scale - $29.99/mo or $179.99/year, over $10,000",
+      "Unlimited product bundles",
+      "All bundle types: fixed, mix-and-match, BOGO, volume discounts",
+      "Theme-integrated widgets & performance analytics",
     ],
     href: "/pricing/product-bundles",
     cta: "See Product Bundles pricing",
@@ -110,8 +110,8 @@ export default function PricingHubPage() {
               style={{ animationDelay: "140ms" }}
             >
               {isAppPublic("order-editing")
-                ? "All three Appfox apps start at $0. Order Editing has flat monthly plans with no per-edit fees. Subscription is free for now. Product Bundles is free up to $1,000 of additional revenue over the last 30 days, then $9.99 or $29.99."
-                : "Both Appfox apps start at $0. Subscription is free for now, with no transaction fees. Product Bundles is free up to $1,000 of additional revenue over the last 30 days, then $9.99 or $29.99."}
+                ? "All three Appfox apps start at $0. Order Editing has flat monthly plans with no per-edit fees. Subscription and Product Bundles are free for now, with every feature included. Here's each app's pricing in full."
+                : "Both Appfox apps are free for now, with every feature included. No transaction fees on renewals, and neither app takes a cut of your revenue. Here's each app's pricing in full."}
             </p>
           </div>
         </section>
@@ -174,8 +174,8 @@ export default function PricingHubPage() {
           }
           body={
             isAppPublic("order-editing")
-              ? "Order Editing's free plan never expires, Subscription is free for now, and Product Bundles is free up to $1,000 of additional revenue over the last 30 days, then $9.99 or $29.99."
-              : "Subscription is free for now. Product Bundles is free up to $1,000 of additional revenue over the last 30 days, then $9.99 or $29.99. Neither app takes a percentage of your sales."
+              ? "Order Editing's free plan never expires. Subscription and Product Bundles are free for now, with every feature included. None of the apps take a cut of your revenue."
+              : "Subscription and Product Bundles are both free for now, with every feature included. Neither app takes a cut of your revenue."
           }
           primaryLabel={isAppPublic("order-editing") ? "Get Order Editing" : "See the apps"}
           primaryHref={isAppPublic("order-editing") ? undefined : "/apps"}

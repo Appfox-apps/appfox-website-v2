@@ -18,7 +18,7 @@ const bundlesApp = getApp("product-bundles")!;
 export const metadata: Metadata = pageMetadata({
   title: "Shopify Product Bundles App - Boost AOV with Bundle Offers",
   description:
-    "Appfox Product Bundles is Built for Shopify. Volume discounts, BOGO, and mix-and-match. Free up to $1,000 of additional revenue over the last 30 days. Paid plans from $9.99.",
+    "Appfox Product Bundles is Built for Shopify. Unlimited bundles, volume discounts, BOGO, and mix-and-match. Theme-friendly widgets. Free for now, with every feature included.",
   path: "/product-bundles",
 });
 
@@ -29,35 +29,16 @@ const softwareApplicationJsonLd = {
   name: bundlesApp.name,
   url: `${site.url}/product-bundles`,
   description:
-    "Appfox Product Bundles is Built for Shopify. Volume discounts, BOGO, and mix-and-match. Free up to $1,000 of additional revenue over the last 30 days. Paid plans from $9.99.",
+    "Appfox Product Bundles is Built for Shopify. Unlimited bundles, volume discounts, BOGO, and mix-and-match. Theme-friendly widgets. Free for now, with every feature included.",
   award: "Built for Shopify",
   applicationCategory: "BusinessApplication",
   applicationSubCategory: "Shopify App",
   operatingSystem: "Web",
   author: { "@id": `${site.url}/#organization` },
   offers: {
-    "@type": "AggregateOffer",
-    lowPrice: "0",
-    highPrice: "29.99",
+    "@type": "Offer",
+    price: "0",
     priceCurrency: "USD",
-    offerCount: 3,
-    offers: [
-      { "@type": "Offer", name: "Free", price: "0", priceCurrency: "USD" },
-      {
-        "@type": "Offer",
-        name: "Growth",
-        price: "9.99",
-        priceCurrency: "USD",
-        description: "$9.99/month or $69.99/year",
-      },
-      {
-        "@type": "Offer",
-        name: "Scale",
-        price: "29.99",
-        priceCurrency: "USD",
-        description: "$29.99/month or $179.99/year",
-      },
-    ],
   },
   featureList: [
     "Unlimited product bundles with custom discounts",
@@ -97,7 +78,7 @@ export default function ProductBundlesPage() {
         <BundlesCompare />
         <CtaBand
           headline="Turn one item into three, and three into five"
-          body="Install Appfox Product Bundles and create your first bundle in about 5 minutes. Free covers up to $1,000 of additional revenue over the last 30 days. Growth is $9.99 and Scale is $29.99 when that revenue grows."
+          body="Install Appfox Product Bundles and create your first bundle in about 5 minutes. The app is free for now, with every feature included."
           primaryHref={bundlesApp.installUrl}
           secondaryLabel="Compare alternatives"
           secondaryHref="/product-bundles/compare"
