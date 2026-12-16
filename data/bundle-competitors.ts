@@ -615,7 +615,7 @@ export const bundleCompetitors: Competitor[] = [
     tagline:
       "Rebolt is an older bundle-and-upsell suite with checkout and post-purchase offers. Appfox Product Bundles is the narrower app for volume discounts and mix-and-match, free for now.",
     framing:
-      "Rebolt is free until $300 of bundle revenue, then $19.99/month, and lists checkout, post-purchase, and free-gift offers Appfox does not. Appfox is free for now, past that $300 line, with a much smaller review base.",
+      "Rebolt is free until $300 of bundle revenue, then $19.99/month, and lists checkout and post-purchase offers Appfox does not. Appfox is free for now, past that $300 line, with a much smaller review base.",
     metaTitle: "Rebolt Alternative: Appfox Product Bundles vs Rebolt (2026)",
     metaDescription:
       "Looking for a Rebolt alternative? Appfox is free for now for product-page bundles. Rebolt adds checkout and thank-you upsells, then $19.99/mo after $300.",
