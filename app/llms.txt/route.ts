@@ -3,7 +3,7 @@ import { competitors } from "@/data/competitors";
 import { posts } from "@/data/posts";
 import { publicApps } from "@/data/apps";
 import { SUBSCRIPTION_FREE_FEATURES } from "@/data/subscription-pricing";
-import { BUNDLES_FEATURES, BUNDLES_PAUSE_RULE, bundlesPlans } from "@/data/bundles-pricing";
+import { BUNDLES_FEATURES } from "@/data/bundles-pricing";
 import { isAppHidden, isAppPublic } from "@/lib/visibility";
 
 /**
@@ -15,21 +15,9 @@ import { isAppHidden, isAppPublic } from "@/lib/visibility";
 export const dynamic = "force-static";
 
 function bundlesPricingBlock(): string {
-  const lines = bundlesPlans.map((plan) => {
-    const yearly = plan.yearly ? `, or ${plan.yearly}` : "";
-    const trial = plan.trial ? ` ${plan.trial}.` : "";
-    return `- ${plan.name}: ${plan.monthly}/month${yearly}. ${plan.forWhom}${trial}`;
-  });
-  return `Appfox Product Bundles has three plans. Every plan includes the same features. You move up when additional revenue from Appfox bundles, measured over the last 30 days, crosses that plan's line.
+  return `Appfox Product Bundles is free for now. Every install gets every feature at $0, with no plan to pick and no card required:
 
-${lines.join("\n")}
-
-Included on every plan:
-${BUNDLES_FEATURES.map((feature) => `- ${feature}`).join("\n")}
-
-${BUNDLES_PAUSE_RULE}
-
-Stores that installed before December 2026 keep the free plan.`;
+${BUNDLES_FEATURES.map((feature) => `- ${feature}`).join("\n")}`;
 }
 
 function hiddenLlms(): string {
@@ -87,8 +75,7 @@ function hiddenLlms(): string {
     {
       title: "Product Bundles pricing",
       path: "/pricing/product-bundles",
-      description:
-        "Free ($0) up to $1,000 of additional revenue over the last 30 days, with every feature included. Growth is $9.99/month or $69.99/year. Scale is $29.99/month or $179.99/year. 10-day trial on paid plans.",
+      description: "Free for now, with every feature included: unlimited bundles, all bundle types, and full analytics.",
     },
     {
       title: "Subscriptions comparison table",
@@ -236,8 +223,7 @@ export function GET(): Response {
     {
       title: "Product Bundles pricing",
       path: "/pricing/product-bundles",
-      description:
-        "Free ($0) up to $1,000 of additional revenue over the last 30 days, with every feature included. Growth is $9.99/month or $69.99/year. Scale is $29.99/month or $179.99/year. 10-day trial on paid plans.",
+      description: "Free for now, with every feature included: unlimited bundles, all bundle types, and full analytics.",
     },
     {
       title: "Subscriptions comparison table",

@@ -40,7 +40,7 @@ export function BundlesHero() {
           <InView className="relative z-10">
             <p className="enter-fade-rise" style={{ animationDelay: "60ms" }}>
               <span className="till inline-flex items-center rounded-lg border border-paper-edge bg-paper-raised px-3 py-1.5 text-[0.8125rem] text-marigold-700 shadow-(--shadow-card)">
-                Free up to $1,000 in 30 days
+                Free for now · Every feature included
               </span>
             </p>
 
@@ -74,8 +74,7 @@ export function BundlesHero() {
               style={{ animationDelay: "140ms" }}
             >
               Product bundles, volume discounts, quantity breaks, BOGO, and mix-and-match - with
-              responsive widgets that match your theme. Free up to $1,000 of additional revenue
-              over the last 30 days.
+              responsive widgets that match your theme. Free for now, with every feature included.
             </p>
 
             <div className="enter-fade-rise mt-6" style={{ animationDelay: "220ms" }}>
@@ -99,7 +98,7 @@ export function BundlesHero() {
               className="enter-fade-rise till mt-4 text-sm text-ink-500"
               style={{ animationDelay: "320ms" }}
             >
-              No code · Plans from $0 · Built for Shopify
+              No code · Free for now · Built for Shopify
             </p>
             <p
               className="enter-fade-rise mt-2 max-w-xl text-sm leading-relaxed text-ink-500"

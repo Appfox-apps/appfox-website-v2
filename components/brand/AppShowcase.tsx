@@ -45,7 +45,7 @@ export function AppShowcase() {
                 <Reveal key={app.slug} index={i} className="h-full">
                   <article className="relative flex h-full flex-col rounded-2xl border border-paper-edge bg-paper-raised p-7 shadow-(--shadow-raised) transition-all duration-700 hover:-translate-y-1 hover:shadow-(--shadow-pop) sm:p-9">
                     <span className="sticker absolute -top-4 left-8 whitespace-nowrap">
-                      FREE TO START
+                      {app.slug === "product-bundles" ? "FREE FOR NOW" : "FREE TO START"}
                     </span>
 
                     <p className="till text-xs uppercase tracking-[0.12em] text-ink-500">

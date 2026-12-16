@@ -55,14 +55,14 @@ export const routeMeta = {
   featuresProductBundles: pageMetadata({
     title: "Product Bundles App Features for Shopify",
     description:
-      "Volume discounts, BOGO offers, mix-and-match, and theme-friendly widgets. Free up to $1,000 of additional revenue over the last 30 days. Paid plans from $9.99/mo.",
+      "Unlimited bundles, volume discounts, BOGO offers, and mix-and-match deals. Theme-friendly Shopify 2.0 widgets, bundle analytics. Free for now, with every feature included.",
     path: "/features/product-bundles",
   }),
   pricing: pageMetadata({
     title: "Pricing - Appfox Apps for Shopify",
     description: isAppHidden("order-editing")
-      ? "Pricing for every Appfox app: Subscription is free for now with every feature included. Product Bundles is free up to $1,000 of additional revenue over the last 30 days, then $9.99 or $29.99."
-      : "Pricing for every Appfox app: Order Editing from $0 with paid plans from $19/mo, Subscription free for now, and Product Bundles free up to $1,000 of additional revenue over the last 30 days.",
+      ? "Pricing for every Appfox app: Subscription and Product Bundles are both free for now, with every feature included."
+      : "Pricing for every Appfox app: Order Editing from $0 with paid plans from $19/mo, and Subscription and Product Bundles free for now with every feature included.",
     path: "/pricing",
   }),
   pricingOrderEditing: pageMetadata({
@@ -78,9 +78,9 @@ export const routeMeta = {
     path: "/pricing/subscription",
   }),
   pricingProductBundles: pageMetadata({
-    title: "Product Bundles Pricing - $0, $9.99, or $29.99/mo",
+    title: "Product Bundles Pricing - Free for Now on Shopify",
     description:
-      "Free up to $1,000 of additional bundle revenue over the last 30 days. Growth is $9.99/mo or $69.99/year. Scale is $29.99/mo or $179.99/year. 10-day trial on paid plans.",
+      "Appfox Product Bundles is free for now, with every feature included: unlimited bundles, volume discounts, A/B testing, and analytics. No plan to pick, no card required.",
     path: "/pricing/product-bundles",
   }),
   vs: pageMetadata({
