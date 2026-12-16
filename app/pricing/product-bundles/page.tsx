@@ -65,9 +65,8 @@ export default function ProductBundlesPricingPage() {
             </div>
 
             <h1 className="enter-rise mt-10 max-w-3xl">
-              Starts{" "}
               <span className="wonk relative inline-block">
-                free
+                Free
                 {/* hand-drawn marigold underline, draws on at ~600ms */}
                 <svg
                   className="absolute -bottom-[0.04em] left-0 h-[0.2em] w-full"
@@ -86,8 +85,8 @@ export default function ProductBundlesPricingPage() {
                     style={{ "--draw-delay": "600ms" } as React.CSSProperties}
                   />
                 </svg>
-              </span>
-              . Stays simple.
+              </span>{" "}
+              for now. Stays simple.
             </h1>
 
             <p
