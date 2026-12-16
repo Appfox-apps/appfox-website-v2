@@ -102,9 +102,9 @@ export const bundleCompetitors: Competitor[] = [
           "Kaching's listing and help center emphasize multiple layouts, drag-and-drop, custom CSS/HTML, progress bars, and fine-grained styling. Appfox ships theme-integrated widgets. If matching a highly designed theme pixel-for-pixel is the job, Kaching is further along.",
       },
       {
-        title: "POS, gifts, and subscriptions in the bundle",
+        title: "POS and subscriptions in the bundle",
         description:
-          "Kaching lists Shopify POS, free gifts, gift wrap, subscription boxes, and a Kaching Subscriptions connector. Appfox's listing works with Checkout and Shopify Admin only. Those channels are missing on our side.",
+          "Kaching lists Shopify POS, subscription boxes, and a Kaching Subscriptions connector. Appfox's listing works with Checkout and Shopify Admin only. Those channels are missing on our side. Both apps do free gifts, and Appfox handles gift wrap as a checkbox add-on.",
       },
       {
         title: "Languages and live chat",
