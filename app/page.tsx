@@ -9,6 +9,13 @@ import { BrandHero } from "@/components/brand/BrandHero";
 import { AppShowcase } from "@/components/brand/AppShowcase";
 import { WhyAppfox } from "@/components/brand/WhyAppfox";
 import { BrandReading } from "@/components/brand/BrandReading";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  other: {
+    "business-profile-verification": "xsjxKm1f23VH0o2hthOFPxUL6E8g-kF9oaAgKOSOXyw",
+  },
+};
 
 const appListJsonLd = {
   "@context": "https://schema.org",
