@@ -66,7 +66,7 @@ export function PostBody({ blocks }: { blocks: PostBlock[] }) {
         switch (block.type) {
           case "h2":
             return (
-              <h2 key={i} className="mt-14 first:mt-0 max-w-[34ch] text-[1.75rem]">
+              <h2 key={i} className="quiet-h mt-14 first:mt-0 max-w-[34ch] text-[1.75rem]">
                 {block.text}
               </h2>
             );

@@ -96,7 +96,7 @@ export default async function BlogPostPage({
       <JsonLd data={breadcrumbLd} />
       <JsonLd data={postLd} />
       <Navbar />
-      <main className="flex-1">
+      <main id="main" className="flex-1">
         {/* ── Compact cream hero ───────────────────────────── */}
         <section className="paper-wash grain grain-soft relative overflow-hidden">
           <div className="mx-auto max-w-7xl px-6 pt-28 pb-12 sm:px-8 sm:pt-32 sm:pb-16 lg:px-10">

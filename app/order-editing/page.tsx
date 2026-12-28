@@ -88,7 +88,7 @@ export default function OrderEditingPage() {
       <JsonLd data={softwareApplicationJsonLd} />
       <JsonLd data={faqJsonLd} />
       <Navbar />
-      <main className="flex-1">
+      <main id="main" className="flex-1">
         <Hero />
         <TrustStrip />
         <PainSection />

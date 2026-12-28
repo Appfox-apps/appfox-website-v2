@@ -90,7 +90,7 @@ const AI_ASSISTANTS: { name: string; href: string; iconPath: string }[] = [
 ];
 
 function FooterLink({ href, children }: { href: string; children: React.ReactNode }) {
-  const className = "hover:text-cream-on-night transition-colors duration-700";
+  const className = "hover:text-cream-on-night transition-colors duration-200";
   // Docs folders are proxied to Mintlify. A full page load is required.
   if (isDocsPath(href)) {
     return (
@@ -109,7 +109,7 @@ function FooterLink({ href, children }: { href: string; children: React.ReactNod
 function LinkColumn({ heading, links }: { heading: string; links: { label: string; href: string }[] }) {
   return (
     <div>
-      <p className="till text-xs uppercase tracking-[0.12em] text-marigold-300 mb-5">
+      <p className="text-sm font-semibold text-marigold-300 mb-5">
         {heading}
       </p>
       <ul className="space-y-3 text-sm">
@@ -127,7 +127,7 @@ export function Footer() {
   return (
     <footer className="on-night bg-night text-mist-on-night">
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-10 pt-16 pb-10">
-        <div className="grid grid-cols-2 md:grid-cols-6 gap-x-8 gap-y-12">
+        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-x-8 gap-y-12">
           {/* Brand */}
           <div className="col-span-2">
             <div className="flex items-center gap-2.5">
@@ -143,12 +143,18 @@ export function Footer() {
             <p className="mt-4 text-base leading-relaxed">
               {isAppPublic("order-editing")
                 ? "Shopify apps for the whole order journey - self-service order editing, post-purchase upsells, product bundles, and subscriptions."
-                : "Shopify apps for the whole order journey - product bundles and subscriptions."}
+                : "Appfox makes Shopify apps for bundles and subscriptions."}
+            </p>
+            <p className="mt-2 text-base leading-relaxed">
+              Write to{" "}
+              <a href={`mailto:${site.supportEmail}`} className="underline decoration-mist-on-night/40 underline-offset-4 hover:text-cream-on-night">
+                {site.supportEmail}
+              </a>
             </p>
             <p className="mt-4">
               <Link
                 href="/apps"
-                className="text-sm font-semibold text-marigold-300 hover:text-cream-on-night transition-colors duration-700"
+                className="text-sm font-semibold text-marigold-300 hover:text-cream-on-night transition-colors duration-200"
               >
                 All apps →
               </Link>
@@ -158,36 +164,36 @@ export function Footer() {
           {isAppPublic("order-editing") ? (
             <LinkColumn heading="Order Editing" links={ORDER_EDITING_LINKS} />
           ) : null}
-          <LinkColumn heading="Subscription" links={SUBSCRIPTION_LINKS} />
+          <LinkColumn heading="Subscriptions" links={SUBSCRIPTION_LINKS} />
           <LinkColumn heading="Product Bundles" links={BUNDLES_LINKS} />
           <LinkColumn heading="Compare" links={COMPARE_LINKS} />
           {DOCS_LINKS.length > 0 ? <LinkColumn heading="Docs" links={DOCS_LINKS} /> : null}
 
           <div>
-            <p className="till text-xs uppercase tracking-[0.12em] text-marigold-300 mb-5">
+            <p className="text-sm font-semibold text-marigold-300 mb-5">
               Company
             </p>
             <ul className="space-y-3 text-sm">
               <li>
-                <Link href="/blog" className="hover:text-cream-on-night transition-colors duration-700">
+                <Link href="/blog" className="hover:text-cream-on-night transition-colors duration-200">
                   Blog
                 </Link>
               </li>
               <li>
                 <a
                   href={`mailto:${site.supportEmail}`}
-                  className="hover:text-cream-on-night transition-colors duration-700"
+                  className="hover:text-cream-on-night transition-colors duration-200"
                 >
                   Support
                 </a>
               </li>
               <li>
-                <Link href="/privacy" className="hover:text-cream-on-night transition-colors duration-700">
+                <Link href="/privacy" className="hover:text-cream-on-night transition-colors duration-200">
                   Privacy policy
                 </Link>
               </li>
               <li>
-                <Link href="/terms" className="hover:text-cream-on-night transition-colors duration-700">
+                <Link href="/terms" className="hover:text-cream-on-night transition-colors duration-200">
                   Terms of service
                 </Link>
               </li>
@@ -197,7 +203,7 @@ export function Footer() {
 
         {/* AI summary shortcuts */}
         <div className="mt-14 pt-8 border-t border-(--color-night-edge) flex flex-col items-center gap-4 text-center">
-          <p className="till text-xs uppercase tracking-[0.12em] text-marigold-300">
+          <p className="text-sm font-semibold text-marigold-300">
             Get an AI summary of {site.name}
           </p>
           <div className="flex flex-wrap items-center justify-center gap-2.5">
@@ -209,7 +215,7 @@ export function Footer() {
                 rel="noopener noreferrer"
                 aria-label={`Summarize ${site.name} with ${a.name}`}
                 title={`Summarize with ${a.name}`}
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-(--color-night-edge) text-mist-on-night transition-all duration-700 hover:border-marigold-300/60 hover:text-cream-on-night hover:scale-110"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-(--color-night-edge) text-mist-on-night transition-all duration-200 hover:border-marigold-300/60 hover:text-cream-on-night hover:scale-110"
               >
                 <svg viewBox="0 0 24 24" fill="currentColor" className="h-4 w-4" aria-hidden="true">
                   <path d={a.iconPath} />
@@ -223,18 +229,7 @@ export function Footer() {
           <p className="till text-xs text-mist-on-night/70">
             © {new Date().getFullYear()} Appfox · Made for Shopify merchants
           </p>
-          <p className="till text-xs text-mist-on-night/70">{site.supportEmail}</p>
         </div>
-      </div>
-
-      {/* Ghost wordmark - ink on ink */}
-      <div aria-hidden="true" className="overflow-hidden select-none pointer-events-none -mb-[2vw]">
-        <p
-          className="font-display font-[560] text-center leading-none text-night-raised"
-          style={{ fontSize: "13vw", fontVariationSettings: '"SOFT" 60, "WONK" 0' }}
-        >
-          Appfox
-        </p>
       </div>
     </footer>
   );

@@ -1,17 +1,33 @@
 import { Navbar } from "@/components/site/Navbar";
 import { Footer } from "@/components/site/Footer";
-import { CtaBand } from "@/components/site/CtaBand";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { site } from "@/lib/site";
 import { publicApps } from "@/data/apps";
-import { countWord, isAppPublic } from "@/lib/visibility";
-import { BrandHero } from "@/components/brand/BrandHero";
-import { AppShowcase } from "@/components/brand/AppShowcase";
-import { WhyAppfox } from "@/components/brand/WhyAppfox";
-import { BrandReading } from "@/components/brand/BrandReading";
+import { LivingRoot } from "@/components/story/LivingRoot";
+import { ChooseButton } from "@/components/story/ChooseButton";
+import { PriceTag } from "@/components/story/PriceTag";
+import { Questions } from "@/components/story/Questions";
+import { StepAgain } from "@/components/story/StepAgain";
+import { TheStep } from "@/components/story/home/TheStep";
+import { FirstSale } from "@/components/story/home/FirstSale";
+import { BigBox } from "@/components/story/home/BigBox";
+import { TheDish } from "@/components/story/home/TheDish";
+import { TheCounter } from "@/components/story/home/TheCounter";
+import { FirstQuestion } from "@/components/story/home/FirstQuestion";
+import { SecondQuestion } from "@/components/story/home/SecondQuestion";
+import { Night } from "@/components/story/home/Night";
+import { TheWall } from "@/components/story/home/TheWall";
+import { ReadFirst } from "@/components/story/home/ReadFirst";
+import { homeQuestions } from "@/components/story/home/questions";
 import type { Metadata } from "next";
 
+/** Dusk, so the browser bar joins the street. */
+export const viewport = { themeColor: "#4b3785" };
+
 export const metadata: Metadata = {
+  title: { absolute: "Appfox: Shopify apps for bundles and subscriptions" },
+  description:
+    "Two free Shopify apps. Product Bundles puts more in every box. Subscriptions brings customers back each month. Free for now, no card.",
   other: {
     "business-profile-verification": "xsjxKm1f23VH0o2hthOFPxUL6E8g-kF9oaAgKOSOXyw",
   },
@@ -30,34 +46,30 @@ const appListJsonLd = {
   })),
 };
 
+/** The story behind this page, section by section: .design/story.md */
 export default function Home() {
   return (
     <>
       <JsonLd data={appListJsonLd} />
       <Navbar />
-      <main className="flex-1">
-        <BrandHero />
-        <AppShowcase />
-        <WhyAppfox />
-        <BrandReading />
-        <CtaBand
-          headline={
-            isAppPublic("order-editing")
-              ? "Three apps. One quieter inbox."
-              : `${countWord(publicApps.length, true)} apps. One quieter inbox.`
-          }
-          body={
-            isAppPublic("order-editing")
-              ? "Order Editing lets customers fix and grow their own orders; Product Bundles boosts average order value; Subscription brings them back on a schedule. All three start free and set up in about five minutes."
-              : "Product Bundles boosts average order value; Subscription brings customers back on a schedule. Both start free and set up in about five minutes."
-          }
-          primaryLabel={isAppPublic("order-editing") ? "Get Order Editing" : "See the apps"}
-          primaryHref={isAppPublic("order-editing") ? undefined : "/apps"}
-          secondaryLabel={isAppPublic("order-editing") ? "See all apps" : "See pricing"}
-          secondaryHref={isAppPublic("order-editing") ? "/apps" : "/pricing"}
-          from="paper"
-        />
-      </main>
+      <LivingRoot>
+        <TheStep />
+        <FirstSale />
+        <BigBox />
+        <TheDish />
+        <TheCounter />
+        <FirstQuestion />
+        <SecondQuestion />
+        <Night />
+        <TheWall />
+        <PriceTag text="Both apps, every feature, no card. We don’t take a cut of your sales. We say “for now” because it’s true.">
+          <ChooseButton />
+        </PriceTag>
+        <Questions items={homeQuestions}>
+          <ReadFirst />
+        </Questions>
+        <StepAgain headline="Back so soon?" text="Pick the question you want asked first." />
+      </LivingRoot>
       <Footer />
     </>
   );

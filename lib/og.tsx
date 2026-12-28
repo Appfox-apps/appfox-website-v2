@@ -1,36 +1,29 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { site } from "@/lib/site";
 
 /**
- * Shared Open Graph image layouts - "The Counter" on night paper.
+ * Shared Open Graph images: the soap shop at dusk.
  *
- * ImageResponse (Satori) cannot read CSS variables or stylesheets, so the
- * design tokens from globals.css are mirrored here as literals. Styling is
- * restricted to flexbox + absolute positioning; every element with more
- * than one child sets `display: "flex"` explicitly.
- *
- * No remote/local font loading on purpose - builds stay hermetic. The
- * Georgia stack is a graceful hint; Satori falls back to its bundled face.
+ * The main pages use a photograph of their own first screen, taken by
+ * .design/art/share.mjs into public/images/share. Everything else puts its line
+ * next to the same street. Satori cannot read stylesheets, so colors are
+ * repeated here. No fonts are loaded, so builds stay hermetic.
  */
 
 export const ogSize = { width: 1200, height: 630 } as const;
 
-const NIGHT = "#1B1233";
-const CREAM = "#F6F1E4";
-const MIST = "#B7AED4";
-const MARIGOLD = "#EE9D2B";
-const MARIGOLD_SOFT = "#F9C66B";
-const PERF_DOT = "rgba(178, 157, 241, 0.3)";
-const EDGE = "rgba(178, 157, 241, 0.32)";
+const PLUM = "#3a2a66";
+const CREAM = "#fdf3e2";
+const MIST = "#d9cdf2";
+const LAMP = "#ffc95c";
+const PERF_DOT = "rgba(253, 243, 226, 0.22)";
+const EDGE = "rgba(253, 243, 226, 0.32)";
 
-const SERIF = "Georgia, 'Times New Roman', serif";
+const SHARE = join(process.cwd(), "public/images/share");
 
 const STRIP = "5-minute setup · Free plan · Works on every Shopify plan";
-
-/** Violet radial wash over the night base (matches .night-wash). */
-const WASH =
-  "radial-gradient(75% 65% at 76% 0%, rgba(98, 64, 200, 0.52), rgba(98, 64, 200, 0) 68%), " +
-  "radial-gradient(38% 32% at 8% 100%, rgba(238, 157, 43, 0.1), rgba(238, 157, 43, 0) 70%)";
 
 const HOST = new URL(site.url).host;
 
@@ -47,14 +40,13 @@ export function firstClause(text: string, max = 90): string {
   return `${trimmed.replace(/[\s,.:]+$/, "")}…`;
 }
 
-/** "Appfox" wordmark with the marigold full stop. */
+/** "Appfox" wordmark with the lamp-yellow full stop. */
 function OgWordmark({ fontSize = 40 }: { fontSize?: number }) {
   const dot = Math.round(fontSize * 0.2);
   return (
     <div style={{ display: "flex", alignItems: "baseline" }}>
       <span
         style={{
-          fontFamily: SERIF,
           fontWeight: 700,
           fontSize,
           letterSpacing: -1,
@@ -68,7 +60,7 @@ function OgWordmark({ fontSize = 40 }: { fontSize?: number }) {
           width: dot,
           height: dot,
           borderRadius: 999,
-          backgroundColor: MARIGOLD,
+          backgroundColor: LAMP,
           marginLeft: Math.max(4, Math.round(fontSize * 0.08)),
         }}
       />
@@ -114,12 +106,12 @@ function OgStrip() {
       }}
     >
       <span style={{ fontSize: 23, letterSpacing: 1, color: MIST }}>{STRIP}</span>
-      <span style={{ fontSize: 23, letterSpacing: 2, color: MARIGOLD_SOFT }}>{HOST}</span>
+      <span style={{ fontSize: 23, letterSpacing: 2, color: LAMP }}>{HOST}</span>
     </div>
   );
 }
 
-/** Shared frame: night wash, content slot, perforation + strip footer. */
+/** Shared frame: plum paper, content slot, perforation + strip footer. */
 function OgFrame({ children }: { children: React.ReactNode }) {
   return (
     <div
@@ -128,8 +120,7 @@ function OgFrame({ children }: { children: React.ReactNode }) {
         height: "100%",
         display: "flex",
         flexDirection: "column",
-        backgroundColor: NIGHT,
-        backgroundImage: WASH,
+        backgroundColor: PLUM,
         padding: "52px 72px 44px",
       }}
     >
@@ -144,34 +135,35 @@ function OgFrame({ children }: { children: React.ReactNode }) {
   );
 }
 
-/** Layout A - brand pages (/, /features, /pricing, /vs). */
-export function brandOgImage(headline: string): ImageResponse {
+/** The main pages: a ready picture of their own first screen. */
+export async function pictureOgImage(name: "home" | "apps" | "pricing" | "product-bundles" | "subscription"): Promise<Response> {
+  const file = await readFile(join(SHARE, `${name}.png`));
+  return new Response(new Uint8Array(file), { headers: { "Content-Type": "image/png" } });
+}
+
+/** Layout A - every other page: its line, next to the shop. */
+export async function brandOgImage(headline: string): Promise<ImageResponse> {
+  const street = `data:image/png;base64,${(await readFile(join(SHARE, "street.png"))).toString("base64")}`;
   return new ImageResponse(
     (
-      <OgFrame>
-        <OgWordmark />
+      <div style={{ width: "100%", height: "100%", display: "flex", backgroundColor: PLUM }}>
+        {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
+        <img src={street} width={ogSize.width} height={ogSize.height} style={{ position: "absolute", top: 0, left: 0 }} />
         <div
           style={{
             display: "flex",
-            flex: 1,
-            alignItems: "center",
-            width: "100%",
+            flexDirection: "column",
+            justifyContent: "space-between",
+            width: 540,
+            height: "100%",
+            padding: "56px 0 50px 56px",
           }}
         >
-          <span
-            style={{
-              fontFamily: SERIF,
-              fontSize: 64,
-              lineHeight: 1.14,
-              letterSpacing: -1,
-              color: CREAM,
-              maxWidth: 940,
-            }}
-          >
-            {headline}
-          </span>
+          <OgWordmark />
+          <span style={{ fontSize: headline.length > 42 ? 52 : 60, lineHeight: 1.08, letterSpacing: -2, color: CREAM }}>{headline}</span>
+          <span style={{ fontSize: 24, color: MIST }}>{HOST}</span>
         </div>
-      </OgFrame>
+      </div>
     ),
     { ...ogSize },
   );
@@ -205,7 +197,7 @@ export function vsOgImage(competitor: {
           }}
         >
           <OgWordmark fontSize={30} />
-          <span style={{ fontSize: 19, letterSpacing: 3, color: MARIGOLD_SOFT }}>{kicker}</span>
+          <span style={{ fontSize: 19, letterSpacing: 3, color: LAMP }}>{kicker}</span>
         </div>
 
         <div
@@ -251,10 +243,9 @@ export function vsOgImage(competitor: {
             >
               <span
                 style={{
-                  fontFamily: SERIF,
                   fontStyle: "italic",
                   fontSize: 40,
-                  color: MARIGOLD_SOFT,
+                  color: LAMP,
                 }}
               >
                 vs
@@ -270,7 +261,6 @@ export function vsOgImage(competitor: {
             >
               <span
                 style={{
-                  fontFamily: SERIF,
                   fontSize: nameSize,
                   letterSpacing: -1,
                   color: CREAM,

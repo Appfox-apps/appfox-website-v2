@@ -1,17 +1,17 @@
 import type { Metadata } from "next";
 import { Navbar } from "@/components/site/Navbar";
 import { Footer } from "@/components/site/Footer";
-import { CtaBand } from "@/components/site/CtaBand";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 import { getApp } from "@/data/apps";
-import { isAppPublic } from "@/lib/visibility";
-import { SubscriptionHero } from "@/components/subscription/SubscriptionHero";
-import { SubscriptionFeatures } from "@/components/subscription/SubscriptionFeatures";
-import { SubscriptionHowItWorks } from "@/components/subscription/SubscriptionHowItWorks";
-import { SubscriptionPricing } from "@/components/subscription/SubscriptionPricing";
-import { SubscriptionFaq, subscriptionFaqs } from "@/components/subscription/SubscriptionFaq";
+import { subscriptionFaqs } from "@/components/subscription/SubscriptionFaq";
+import { LivingRoot } from "@/components/story/LivingRoot";
+import { PriceTag } from "@/components/story/PriceTag";
+import { Questions } from "@/components/story/Questions";
+import { ReadList } from "@/components/story/ReadList";
+import { StepAgain } from "@/components/story/StepAgain";
+import { AskOnceScene, CardSaidNo, Doorstep, GoingAway, MovingIn, TheyMeantTo } from "@/components/story/subscriptions/scenes";
 
 const subscriptionApp = getApp("subscription")!;
 
@@ -72,21 +72,40 @@ export default function SubscriptionPage() {
       <JsonLd data={softwareApplicationJsonLd} />
       <JsonLd data={faqJsonLd} />
       <Navbar />
-      <main className="flex-1">
-        <SubscriptionHero />
-        <SubscriptionFeatures />
-        <SubscriptionHowItWorks />
-        <SubscriptionPricing />
-        <SubscriptionFaq />
-        <CtaBand
-          headline="Recurring revenue, without the recurring admin"
-          body="Install free, drop the widget on your product pages, and let auto-renewal do the collecting. Your subscribers manage themselves - you just ship."
-          primaryHref={subscriptionApp.installUrl}
-          secondaryLabel={isAppPublic("order-editing") ? "Meet Order Editing" : undefined}
-          secondaryHref={isAppPublic("order-editing") ? "/order-editing" : undefined}
-          from="sunken"
+      <LivingRoot>
+        <Doorstep />
+        <TheyMeantTo />
+        <AskOnceScene />
+        <GoingAway />
+        <CardSaidNo />
+        <MovingIn />
+        <PriceTag text="As many subscribers as you like, no transaction fees, every feature. No card. We say “for now” because it’s true.">
+          <a href={subscriptionApp.installUrl} className="btn-primary btn-big">
+            Install Subscriptions
+          </a>
+        </PriceTag>
+        <Questions items={subscriptionFaqs}>
+          <ReadList
+            title="Rather compare first?"
+            links={[
+              { href: "/subscription/compare", label: "Subscriptions next to other subscription apps" },
+              { href: "/subscription/integrations", label: "Works with Klaviyo, PageFly, Loyalty Lion and Shopify Flow" },
+              { href: "/features/subscription", label: "Every feature, listed" },
+            ]}
+          />
+        </Questions>
+        <StepAgain
+          headline="The usual?"
+          signWas="Same again next month?"
+          wasLong
+          text="Ask your next customer once."
+          action={
+            <a href={subscriptionApp.installUrl} className="btn-primary btn-big">
+              Install Subscriptions
+            </a>
+          }
         />
-      </main>
+      </LivingRoot>
       <Footer />
     </>
   );

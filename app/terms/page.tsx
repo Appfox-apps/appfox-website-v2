@@ -21,7 +21,7 @@ function Section({
   return (
     <section className="mt-12">
       <h2
-        className="flex items-baseline gap-3"
+        className="quiet-h flex items-baseline gap-3"
         style={{ fontSize: "1.4375rem", lineHeight: 1.3, letterSpacing: "-0.01em" }}
       >
         <span className="till text-[0.8125rem] text-marigold-700" aria-hidden="true">
@@ -41,7 +41,7 @@ export default function TermsPage() {
     <>
       {/* TODO(launch): have counsel review before publishing */}
       <Navbar />
-      <main className="flex-1">
+      <main id="main" className="flex-1">
         <div className="max-w-3xl mx-auto px-6 sm:px-8 lg:px-10 pt-32 sm:pt-40 pb-24">
           <p className="till text-[0.8125rem] uppercase tracking-[0.12em] text-marigold-700">
             Legal
