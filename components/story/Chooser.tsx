@@ -22,6 +22,8 @@ export function Chooser() {
       const link = (e.target as Element | null)?.closest?.("a[data-choose]");
       if (!link || !ref.current?.showModal) return;
       e.preventDefault();
+      // The phone menu closes behind the dialog, so focus should come back to its button, not the link.
+      if (link.closest("nav[aria-label='Mobile']")) document.getElementById("menu-button")?.focus();
       ref.current.showModal();
     };
     // Capture, so the click is ours before the router's link handler sees it.

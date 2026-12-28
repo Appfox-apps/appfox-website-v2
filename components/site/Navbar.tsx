@@ -250,6 +250,7 @@ export function Navbar() {
             </div>
             {/* Mobile toggle - animated hamburger */}
             <button
+              id="menu-button"
               className="grid h-11 w-11 place-items-center md:hidden text-ink-900"
               onClick={() => setMobileOpen(!mobileOpen)}
               aria-expanded={mobileOpen}
@@ -283,11 +284,8 @@ export function Navbar() {
           <nav className="flex min-h-full flex-col items-center justify-center px-6 pt-24 pb-10" aria-label="Mobile">
             {MOBILE_LINKS.map((link, i) => {
               const className =
-                "enter-fade-rise font-display text-4xl text-cream-on-night text-center py-3 opacity-0";
-              const style = {
-                animationDelay: `${i * 60}ms`,
-                animation: "enter-fade-rise 800ms var(--ease-out-soft) both",
-              };
+                "enter-fade-rise font-display text-4xl text-cream-on-night text-center py-3";
+              const style = { animationDelay: `${i * 60}ms` };
               if (isDocsPath(link.href)) {
                 return (
                   <a
@@ -314,11 +312,8 @@ export function Navbar() {
               );
             })}
             <div
-              className="mt-8 flex flex-col gap-4 opacity-0"
-              style={{
-                animationDelay: `${MOBILE_LINKS.length * 60}ms`,
-                animation: "enter-fade-rise 800ms var(--ease-out-soft) both",
-              }}
+              className="enter-fade-rise mt-8 flex flex-col gap-4"
+              style={{ animationDelay: `${MOBILE_LINKS.length * 60}ms` }}
             >
               <a
                 href={installTarget.href}

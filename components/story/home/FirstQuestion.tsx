@@ -10,7 +10,7 @@ export function FirstQuestion() {
         <p className="lead" data-rise="">
           Product Bundles asks on your product page. Offer the set, any three, or buy one get one. The discount lands by itself, with no code to copy.
         </p>
-        <p data-rise="">
+        <p>
           <Link href="/product-bundles" className="btn-secondary btn-big">
             See Product Bundles
           </Link>
