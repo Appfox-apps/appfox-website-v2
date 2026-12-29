@@ -1,0 +1,74 @@
+{
+ "size": [
+  1280,
+  720
+ ],
+ "parts": [
+  {
+   "name": "body",
+   "does": "breathe",
+   "at": [
+    640,
+    360
+   ],
+   "reach": [
+    703,
+    431
+   ],
+   "pivot": [
+    640,
+    719
+   ],
+   "amount": 0.025,
+   "every": 4.4,
+   "soft": 0.35
+  },
+  {
+   "name": "eye1",
+   "does": "eye",
+   "from": [
+    762,
+    272
+   ],
+   "to": [
+    814,
+    272
+   ],
+   "up": 0.83,
+   "down": 0.83,
+   "round": 1,
+   "gaze": 0.06,
+   "first": false
+  },
+  {
+   "name": "eye2",
+   "does": "eye",
+   "from": [
+    878,
+    290
+   ],
+   "to": [
+    942,
+    290
+   ],
+   "up": 0.6,
+   "down": 0.6,
+   "round": 0.4,
+   "gaze": 0.06,
+   "first": true
+  }
+ ],
+ "wake": {
+  "at": [
+   849,
+   281
+  ],
+  "near": 179,
+  "hold": 2.6,
+  "peek": [
+   8,
+   15
+  ]
+ },
+ "awake": "img/fox-awake.webp"
+}
