@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { Navbar } from "@/components/site/Navbar";
-import { Footer } from "@/components/site/Footer";
-import { CtaBand } from "@/components/site/CtaBand";
+import { SitePage } from "@/components/storefront/SitePage";
+import { Arrow } from "@/components/storefront/StorefrontParts";
+import s from "@/components/storefront/storefront.module.css";
 import { SectionSlug } from "@/components/site/SectionSlug";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Reveal, StaggerGroup } from "@/components/ui/Reveal";
@@ -63,8 +63,16 @@ export default function SubscriptionComparePage() {
     <>
       <JsonLd data={breadcrumbLd} />
       <JsonLd data={faqLd} />
-      <Navbar />
-      <main className="flex-1">
+      <SitePage
+        variant="reading"
+        demoHref="/subscription#demo"
+        close={{
+          title: <>Free for new installs, with the gaps <em>written down.</em></>,
+          body: "Subscribe-and-save, a customer portal, prepaid, build-a-box, and Klaviyo on a free install. One review and no cancel-flow builder. If that is a deal-breaker, the table above says so.",
+          primary: <a className={s.button} href={subscriptionApp.installUrl}>Install free on Shopify <Arrow /></a>,
+          secondary: <Link className={s.button} href="/subscription">Subscription overview <Arrow /></Link>,
+        }}
+      >
         <section className="paper-wash grain grain-soft relative overflow-hidden">
           <div className="mx-auto max-w-7xl px-6 pt-28 pb-12 sm:px-8 sm:pt-32 sm:pb-16 lg:px-10">
             <nav aria-label="Breadcrumb" className="enter-fade-rise" style={{ animationDelay: "60ms" }}>
@@ -297,16 +305,7 @@ export default function SubscriptionComparePage() {
           </div>
         </section>
 
-        <CtaBand
-          headline="Free for new installs, with the gaps written down"
-          body="Subscribe-and-save, a customer portal, prepaid, build-a-box, and Klaviyo on a free install. One review and no cancel-flow builder. If that is a deal-breaker, the table above says so."
-          primaryHref={subscriptionApp.installUrl}
-          secondaryLabel="Subscription overview"
-          secondaryHref="/subscription"
-          from="paper"
-        />
-      </main>
-      <Footer />
+      </SitePage>
     </>
   );
 }

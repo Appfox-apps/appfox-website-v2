@@ -1,150 +1,68 @@
 import Link from "next/link";
-import { Reveal } from "@/components/ui/Reveal";
-import { SectionSlug } from "@/components/site/SectionSlug";
+import { getApp } from "@/data/apps";
+import { TourStep } from "@/components/storefront/FeatureTour";
+import { GuideLink } from "@/components/storefront/ProductPage";
+import { Arrow } from "@/components/storefront/StorefrontParts";
+import p from "@/components/storefront/product.module.css";
+import f from "@/components/storefront/tour.module.css";
+import { BundleDiscount, BundleFormats, ThemePreview } from "./TourExamples";
 
-const compareLink =
-  "font-medium text-brand-700 underline decoration-brand-300 underline-offset-[3px] transition-colors hover:decoration-brand-600";
-
-/**
- * Product Bundles feature clusters - four groups covering the full tour.
- * Alternating split layout sections, each with a headline, narrative, and
- * capability bullets. Follows the same pattern as subscription feature clusters.
- */
-
-const CLUSTERS: {
-  no: string;
-  label: string;
-  headline: string;
-  narrative: string;
-  capabilities: string[];
-}[] = [
-  {
-    no: "01",
-    label: "BUNDLE TYPES",
-    headline: "Every way to bundle",
-    narrative:
-      "Fixed bundles let you curate perfect product sets with preset discounts. Mix-and-match bundles let customers build their own combinations from products you select. Volume discounts reward bigger orders with tiered pricing. All three work with the same widget system and analytics dashboard. If you are weighing us against Kaching or Fast Bundle, the honest write-ups live on the comparison pages.",
-    capabilities: [
-      "Fixed bundles - curated product sets with preset pricing",
-      "Mix-and-match - customers choose from your selection",
-      "Volume discounts - buy more, save more (quantity breaks)",
-      "BOGO offers - Buy X Get Y, free gifts with purchase",
-      "Time-limited promotional bundles",
-      "Bundle products across collections and variants",
-    ],
-  },
-  {
-    no: "02",
-    label: "WIDGETS & INTEGRATION",
-    headline: "Widgets that match your store",
-    narrative:
-      "Bundle widgets integrate via Shopify 2.0 app blocks, which means they inherit your theme's fonts, colors, and spacing automatically - no theme code edits required. The widgets are fully responsive, load fast, and work on all modern Shopify themes. Drop them on product pages, collection pages, or your homepage.",
-    capabilities: [
-      "Shopify 2.0 app blocks - no theme code required",
-      "Automatically inherits your theme's design",
-      "Fully responsive on all devices",
-      "Works with all modern Shopify themes",
-      "Place on product, collection, or home pages",
-      "Real-time price updates as customers build bundles",
-    ],
-  },
-  {
-    no: "03",
-    label: "DISCOUNTS & PRICING",
-    headline: "Pricing that sells itself",
-    narrative:
-      "Bundle discounts display clearly at every step - product page, cart, and checkout - so customers see the savings before they commit. Discounts apply automatically when bundles are added to cart; no coupon codes to remember or copy. You control the discount structure: percentage off, fixed amount, or tiered pricing that scales with quantity.",
-    capabilities: [
-      "Automatic discounts - no coupon codes needed",
-      "Percentage off, fixed amount, or tiered pricing",
-      "Clear savings display at product page, cart, and checkout",
-      "Compatible with most Shopify discount codes",
-      "Real-time inventory checks prevent overselling",
-      "Multi-variant bundle support",
-    ],
-  },
-  {
-    no: "04",
-    label: "ANALYTICS & INSIGHTS",
-    headline: "See what's working",
-    narrative:
-      "Bundle analytics show which offers drive the most revenue, how bundle AOV compares to standalone products, and where customers engage or drop off. Track conversion rates, revenue per bundle type, and performance over time. Use the data to refine your bundle strategy and double down on what works.",
-    capabilities: [
-      "Revenue tracking per bundle type",
-      "Bundle AOV vs standalone product AOV",
-      "Conversion rates and drop-off analysis",
-      "Performance trends over time",
-      "Top-performing bundles dashboard",
-      "Export data for deeper analysis",
-    ],
-  },
+const sales = [
+  { name: "Sneakers + cap", orders: 3, price: 85 },
+  { name: "Cap + sunscreen", orders: 5, price: 42.50 },
 ];
+
+function BundleReport() {
+  const peak = Math.max(...sales.map(item => item.orders * item.price));
+  return (
+    <figure className={f.report}>
+      <figcaption>Bundle revenue · Example data</figcaption>
+      {sales.map(({ name, orders, price }) => (
+        <div key={name}>
+          <div>{name}<strong>${(orders * price).toFixed(2)}</strong></div>
+          <div className={f.track}><span style={{ width: orders * price / peak * 100 + "%" }} /></div>
+          <small>{orders} orders at ${price.toFixed(2)}</small>
+        </div>
+      ))}
+    </figure>
+  );
+}
 
 export function BundlesFeatureClusters() {
   return (
     <>
-      {CLUSTERS.map((cluster, i) => {
-        const isEven = i % 2 === 0;
-        const bgClass = isEven ? "bg-paper" : "bg-paper-sunken";
-
-        return (
-          <section key={cluster.no} className={`${bgClass} py-20 sm:py-28`}>
-            <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-10">
-              <Reveal variant="none">
-                <SectionSlug no={cluster.no} label={cluster.label} caption="" />
-              </Reveal>
-
-              <div className="mt-10 grid gap-12 lg:grid-cols-2 lg:gap-16">
-                <Reveal>
-                  <div>
-                    <h2 className="max-w-xl">{cluster.headline}</h2>
-                    <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink-700">
-                      {cluster.narrative}
-                    </p>
-                    {cluster.no === "01" ? (
-                      <p className="mt-4 max-w-xl text-[0.9375rem] leading-relaxed text-ink-500">
-                        <Link href="/product-bundles/compare" className={compareLink}>
-                          Compare Appfox to Kaching, Fast Bundle, Bundler & more
-                        </Link>
-                      </p>
-                    ) : null}
-                  </div>
-                </Reveal>
-
-                <Reveal delay={100}>
-                  <ul className="space-y-4">
-                    {cluster.capabilities.map((cap, j) => (
-                      <li
-                        key={cap}
-                        className="flex items-start gap-3 text-[0.9375rem] leading-relaxed text-ink-700"
-                      >
-                        <svg
-                          viewBox="0 0 24 24"
-                          className="mt-0.5 h-5 w-5 shrink-0 text-success"
-                          aria-hidden="true"
-                        >
-                          <path
-                            d="M4 12.5l5 5L20 6.5"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth={2.5}
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            pathLength={400}
-                            className="draw-path"
-                            style={{ "--draw-delay": `${200 + j * 50}ms` } as React.CSSProperties}
-                          />
-                        </svg>
-                        <span>{cap}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </Reveal>
-              </div>
-            </div>
-          </section>
-        );
-      })}
+      <TourStep number={1} id="types" label="Bundle types"
+        title={<>Sell a set or let <em>shoppers choose.</em></>}
+        body="Pick the exact items in a set, offer a selection to mix and match, or add a gift with purchase."
+        visual={<BundleFormats />}>
+        <li>Choose products and variants across collections.</li>
+        <li>Set quantity breaks so the price drops as shoppers add more.</li>
+        <li>Run a limited-time offer or a buy-one-get-one promotion.</li>
+      </TourStep>
+      <TourStep number={2} id="widgets" label="Storefront widgets"
+        title={<>Put the offer <em>beside the product.</em></>}
+        body="Add an app block in Shopify’s theme editor. The bundle picks up your store’s fonts, colors and spacing."
+        action={<GuideLink app={getApp("product-bundles")!} />}
+        visual={<ThemePreview />}>
+        <li>Place the widget on product, collection or home pages in Shopify 2.0 themes without editing code.</li>
+        <li>The layout fits mobile screens. Prices update as shoppers choose products.</li>
+      </TourStep>
+      <TourStep number={3} id="discounts" label="Pricing rules"
+        title={<>Show the savings <em>before checkout.</em></>}
+        body="Change the discount on this pair. Shoppers see the new price as they choose, and the savings apply automatically in the cart."
+        visual={<BundleDiscount />}>
+        <li>Set a percentage, a fixed amount or tiers based on quantity.</li>
+        <li>Customers see savings on the product page, in the cart and at checkout. Your Shopify settings control which discount codes can combine.</li>
+        <li>Appfox checks stock for each variant as shoppers build a bundle.</li>
+      </TourStep>
+      <TourStep number={4} id="analytics" label="Analytics"
+        title={<>Which bundle <em>earns more?</em></>}
+        body="Compare sales, conversion rates and average order values. Run an A/B test to see how a different offer performs."
+        action={<Link className={p.link} href="/product-bundles/compare">Compare bundle apps <Arrow /></Link>}
+        visual={<BundleReport />}>
+        <li>Rank bundles by revenue and compare average order values with standalone products.</li>
+        <li>See where shoppers drop off, follow results over time and export the data.</li>
+      </TourStep>
     </>
   );
 }

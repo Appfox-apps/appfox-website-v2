@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { Navbar } from "@/components/site/Navbar";
-import { Footer } from "@/components/site/Footer";
-import { CtaBand } from "@/components/site/CtaBand";
+import { SitePage } from "@/components/storefront/SitePage";
+import { Arrow } from "@/components/storefront/StorefrontParts";
+import s from "@/components/storefront/storefront.module.css";
 import { SectionSlug } from "@/components/site/SectionSlug";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Reveal, StaggerGroup } from "@/components/ui/Reveal";
@@ -183,8 +183,24 @@ export default async function ComparisonPage({
     <>
       <JsonLd data={breadcrumbLd} />
       <JsonLd data={faqLd} />
-      <Navbar />
-      <main className="flex-1">
+      <SitePage
+        variant="reading"
+        demoHref={isSubscription ? "/subscription#demo" : isBundles ? "/product-bundles#demo" : "/#demo"}
+        close={{
+          title: <>See why merchants switch to <em>{appfoxApp.name}.</em></>,
+          body: isSubscription
+            ? "Free for now with every feature included - 0% transaction fees. 5-minute setup, no card required."
+            : isBundles
+              ? "Free for now, with every feature included. Volume discounts, mix-and-match, BOGO, FBT, and gifts. 5-minute setup. No card required."
+              : "Free plan up to 50 edits per month. 5-minute setup. No card required.",
+          primary: <a className={s.button} href={appfoxApp.installUrl}>Install free on Shopify <Arrow /></a>,
+          secondary: (
+            <Link className={s.button} href={isSubscription ? "/pricing/subscription" : isBundles ? "/pricing/product-bundles" : "/pricing/order-editing"}>
+              {isSubscription ? "See Subscription pricing" : isBundles ? "See Product Bundles pricing" : "Compare plans"} <Arrow />
+            </Link>
+          ),
+        }}
+      >
         {/* ── Compact cream hero ───────────────────────────── */}
         <section className="paper-wash grain grain-soft relative overflow-hidden">
           <div className="mx-auto max-w-7xl px-6 pt-28 pb-12 sm:px-8 sm:pt-32 sm:pb-16 lg:px-10">
@@ -468,34 +484,7 @@ export default async function ComparisonPage({
         </section>
 
         {/* Final CTA - previous section is light paper */}
-        <CtaBand
-          headline={`See why merchants switch to ${appfoxApp.name}`}
-          body={
-            isSubscription
-              ? "Free for now with every feature included - 0% transaction fees. 5-minute setup, no card required."
-              : isBundles
-                ? "Free for now, with every feature included. Volume discounts, mix-and-match, BOGO, FBT, and gifts. 5-minute setup. No card required."
-                : "Free plan up to 50 edits per month. 5-minute setup. No card required."
-          }
-          primaryHref={appfoxApp.installUrl}
-          secondaryLabel={
-            isSubscription
-              ? "See Subscription pricing"
-              : isBundles
-                ? "See Product Bundles pricing"
-                : "Compare plans"
-          }
-          secondaryHref={
-            isSubscription
-              ? "/pricing/subscription"
-              : isBundles
-                ? "/pricing/product-bundles"
-                : "/pricing/order-editing"
-          }
-          from="paper"
-        />
-      </main>
-      <Footer />
+      </SitePage>
     </>
   );
 }

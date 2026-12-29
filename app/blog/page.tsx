@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { Navbar } from "@/components/site/Navbar";
-import { Footer } from "@/components/site/Footer";
-import { CtaBand } from "@/components/site/CtaBand";
-import { SectionSlug } from "@/components/site/SectionSlug";
+import Link from "next/link";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { BlogSearch } from "@/components/blog/BlogSearch";
-import { Reveal } from "@/components/ui/Reveal";
+import { SitePage } from "@/components/storefront/SitePage";
+import { Arrow, Fox } from "@/components/storefront/StorefrontParts";
+import i from "@/components/storefront/inner.module.css";
+import s from "@/components/storefront/storefront.module.css";
 import { posts, readingMinutes, formatPostDate } from "@/data/posts";
 import { routeMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
@@ -13,12 +13,6 @@ import { isAppPublic } from "@/lib/visibility";
 
 export const metadata: Metadata = routeMeta.blog;
 
-/**
- * /blog - editorial index. Compact cream hero, then a card grid of posts
- * (newest first, ordered by data/posts.ts), then the CTA band. Light
- * throughout until the band's perforation. Blog/CollectionPage JSON-LD
- * lists the posts so each is discoverable as a BlogPosting.
- */
 export default function BlogIndexPage() {
   const searchablePosts = posts.map((post) => ({
     slug: post.slug,
@@ -51,61 +45,37 @@ export default function BlogIndexPage() {
   return (
     <>
       <JsonLd data={blogLd} />
-      <Navbar />
-      <main className="flex-1">
-        {/* ── Hero - compact cream ─────────────────────────── */}
-        <section className="paper-wash grain grain-soft relative overflow-hidden">
-          <div className="mx-auto max-w-7xl px-6 pt-28 pb-12 sm:px-8 sm:pt-36 sm:pb-16 lg:px-10">
-            <p
-              className="enter-fade-rise till text-[0.8125rem] uppercase tracking-[0.14em] text-marigold-700"
-              style={{ animationDelay: "60ms" }}
-            >
-              Blog
-            </p>
-            <h1 className="enter-rise mt-4 max-w-3xl">
+      <SitePage
+        variant="reading"
+        close={{
+          title: <>Put the next order on a <em>schedule.</em></>,
+          body: "Subscribe-and-save on the product page, and bundles that raise the order value. Both apps are free for now.",
+          primary: <Link className={s.button} href="/apps">See the apps <Arrow /></Link>,
+          secondary: <Link className={s.button} href="/pricing">See pricing <Arrow /></Link>,
+        }}
+      >
+        <section className={i.hero} data-sky="#eee9ff">
+          <div data-keep="">
+            <p className={s.kicker}>Blog</p>
+            <h1>
               {isAppPublic("order-editing")
-                ? "Notes on order editing, subscriptions, and product bundles"
-                : "Notes on subscriptions and product bundles"}
+                ? <>Notes on order editing, subscriptions and <em>bundles.</em></>
+                : <>Notes on subscriptions and <em>product bundles.</em></>}
             </h1>
-            <p
-              className="enter-fade-rise mt-6 max-w-[68ch] text-lg leading-relaxed text-ink-700"
-              style={{ animationDelay: "140ms" }}
-            >
+            <p>
               {isAppPublic("order-editing")
-                ? "Practical guides for Shopify merchants - helping customers fix orders, building recurring revenue with subscriptions, and growing order value with product bundles."
-                : "Practical guides for Shopify merchants - building recurring revenue with subscriptions, and growing order value with product bundles."}
+                ? "Practical guides for Shopify merchants: helping customers fix orders, building recurring revenue, and growing order value with product bundles."
+                : "Practical guides for Shopify merchants: building recurring revenue with subscriptions, and growing order value with product bundles."}
             </p>
           </div>
+          <div className={i.fox}><Fox /></div>
         </section>
-
-        {/* ── The index - card grid ────────────────────────── */}
-        <section className="py-14 sm:py-20">
-          <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-10">
-            <Reveal variant="none">
-              <SectionSlug no="01" label="LATEST" caption="Newest first." />
-            </Reveal>
-            <BlogSearch posts={searchablePosts} />
-          </div>
+        <section className={i.index} data-sky="#faf8f2">
+          <p className={s.kicker}>Latest</p>
+          <h2>Newest <em>first.</em></h2>
+          <BlogSearch posts={searchablePosts} />
         </section>
-
-        {/* CTA band - previous section is light paper */}
-        <CtaBand
-          headline={
-            isAppPublic("order-editing")
-              ? "Stop answering “can I change my order?” by hand"
-              : "Put the next order on a schedule"
-          }
-          body={
-            isAppPublic("order-editing")
-              ? "Let customers fix their own orders, keep your Shopify fees, and grow the order on the way out. Five-minute setup. The free plan never expires."
-              : "Subscribe-and-save on the product page, and bundles that raise average order value. Five-minute setup. Free to start."
-          }
-          secondaryLabel={isAppPublic("order-editing") ? "See how it works" : "See the apps"}
-          secondaryHref={isAppPublic("order-editing") ? "/order-editing#how-it-works" : "/apps"}
-          from="paper"
-        />
-      </main>
-      <Footer />
+      </SitePage>
     </>
   );
 }

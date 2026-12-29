@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { Navbar } from "@/components/site/Navbar";
-import { Footer } from "@/components/site/Footer";
-import { CtaBand } from "@/components/site/CtaBand";
+import { SitePage } from "@/components/storefront/SitePage";
+import { Arrow } from "@/components/storefront/StorefrontParts";
+import s from "@/components/storefront/storefront.module.css";
 import { SectionSlug } from "@/components/site/SectionSlug";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Reveal, StaggerGroup } from "@/components/ui/Reveal";
@@ -70,8 +70,16 @@ export default function ProductBundlesComparePage() {
     <>
       <JsonLd data={breadcrumbLd} />
       <JsonLd data={faqLd} />
-      <Navbar />
-      <main className="flex-1">
+      <SitePage
+        variant="reading"
+        demoHref="/product-bundles#demo"
+        close={{
+          title: <>The offer types most stores run, on a <em>free install.</em></>,
+          body: "Volume discounts, mix-and-match, BOGO, FBT, gifts, A/B tests, and seven storefront languages. Free for now, with every feature included. Four reviews and no verified POS. If that is a deal-breaker, the table above says so.",
+          primary: <a className={s.button} href={bundlesApp.installUrl}>Install free on Shopify <Arrow /></a>,
+          secondary: <Link className={s.button} href="/product-bundles">Product Bundles overview <Arrow /></Link>,
+        }}
+      >
         <section className="paper-wash grain grain-soft relative overflow-hidden">
           <div className="mx-auto max-w-7xl px-6 pt-28 pb-12 sm:px-8 sm:pt-32 sm:pb-16 lg:px-10">
             <nav aria-label="Breadcrumb" className="enter-fade-rise" style={{ animationDelay: "60ms" }}>
@@ -318,16 +326,7 @@ export default function ProductBundlesComparePage() {
           </div>
         </section>
 
-        <CtaBand
-          headline="The offer types most stores run, on a free install"
-          body="Volume discounts, mix-and-match, BOGO, FBT, gifts, A/B tests, and seven storefront languages. Free for now, with every feature included. Four reviews and no verified POS. If that is a deal-breaker, the table above says so."
-          primaryHref={bundlesApp.installUrl}
-          secondaryLabel="Product Bundles overview"
-          secondaryHref="/product-bundles"
-          from="paper"
-        />
-      </main>
-      <Footer />
+      </SitePage>
     </>
   );
 }

@@ -81,6 +81,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       // the inline head script adds .js before hydration - expected mismatch
       suppressHydrationWarning
       className={`${geist.variable} ${geistMono.variable} h-full`}

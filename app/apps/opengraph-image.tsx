@@ -8,5 +8,5 @@ export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 export default function Image() {
-  return brandOgImage("Shopify apps for the whole order journey");
+  return brandOgImage("Two Shopify apps, side by side.");
 }

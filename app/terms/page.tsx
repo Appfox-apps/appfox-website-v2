@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { Navbar } from "@/components/site/Navbar";
-import { Footer } from "@/components/site/Footer";
-import { Perforation } from "@/components/site/Perforation";
+import { SitePage } from "@/components/storefront/SitePage";
+import i from "@/components/storefront/inner.module.css";
+import s from "@/components/storefront/storefront.module.css";
 import { site } from "@/lib/site";
 import { isAppPublic } from "@/lib/visibility";
 import { routeMeta } from "@/lib/seo";
@@ -19,19 +19,12 @@ function Section({
   children: React.ReactNode;
 }) {
   return (
-    <section className="mt-12">
-      <h2
-        className="flex items-baseline gap-3"
-        style={{ fontSize: "1.4375rem", lineHeight: 1.3, letterSpacing: "-0.01em" }}
-      >
-        <span className="till text-[0.8125rem] text-marigold-700" aria-hidden="true">
-          {no}
-        </span>
+    <section>
+      <h2>
+        <span className={s.kicker} aria-hidden="true">{no} </span>
         {title}
       </h2>
-      <div className="mt-3 space-y-3 text-[0.9375rem] leading-relaxed text-ink-700">
-        {children}
-      </div>
+      <div>{children}</div>
     </section>
   );
 }
@@ -40,18 +33,11 @@ export default function TermsPage() {
   return (
     <>
       {/* TODO(launch): have counsel review before publishing */}
-      <Navbar />
-      <main className="flex-1">
-        <div className="max-w-3xl mx-auto px-6 sm:px-8 lg:px-10 pt-32 sm:pt-40 pb-24">
-          <p className="till text-[0.8125rem] uppercase tracking-[0.12em] text-marigold-700">
-            Legal
-          </p>
-          <h1 className="mt-3" style={{ fontSize: "clamp(2.25rem, 1.8rem + 2vw, 3.25rem)" }}>
-            Terms of service
-          </h1>
-          <p className="till mt-4 text-[0.8125rem] uppercase tracking-[0.12em] text-ink-500">
-            Last updated: June 9, 2026
-          </p>
+      <SitePage variant="reading">
+        <article className={i.legal} data-sky="#faf8f2">
+          <p className={s.kicker}>Legal</p>
+          <h1>Terms of <em>service.</em></h1>
+          <p className={s.kicker}>Last updated: June 9, 2026</p>
 
           <p className="mt-8 text-ink-700 leading-relaxed">
             These terms govern your use of Appfox&rsquo;s Shopify apps -{" "}
@@ -64,7 +50,7 @@ export default function TermsPage() {
             )}{" "}
             (together &ldquo;Appfox&rdquo;, the &ldquo;service&rdquo;) - and the related websites we
             provide. They are written to be read - if anything is unclear, email{" "}
-            <a className="text-brand-500 underline underline-offset-2" href={`mailto:${site.supportEmail}`}>
+            <a href={`mailto:${site.supportEmail}`}>
               {site.supportEmail}
             </a>{" "}
             before you rely on it.
@@ -117,7 +103,7 @@ export default function TermsPage() {
           </Section>
 
           <Section no="05" title="Acceptable use">
-            <ul className="list-disc pl-5 space-y-1.5">
+            <ul>
               <li>Use the service only for lawful commerce on your own store.</li>
               <li>Do not attempt to access other merchants&rsquo; data or probe our systems.</li>
               <li>Do not use the service to send spam or to mislead your customers.</li>
@@ -201,20 +187,14 @@ export default function TermsPage() {
               We may update these terms as the service evolves. For material changes we will
               update the date above and notify merchants in the app; continued use after a change
               means you accept the new terms. Questions:{" "}
-              <a className="text-brand-500 underline underline-offset-2" href={`mailto:${site.supportEmail}`}>
+              <a href={`mailto:${site.supportEmail}`}>
                 {site.supportEmail}
               </a>
               .
             </p>
           </Section>
-        </div>
-
-        {/* Receipt-tear seam into the night footer */}
-        <div className="bg-night" aria-hidden="true">
-          <Perforation from="paper" />
-        </div>
-      </main>
-      <Footer />
+        </article>
+      </SitePage>
     </>
   );
 }

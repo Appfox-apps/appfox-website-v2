@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { Navbar } from "@/components/site/Navbar";
-import { Footer } from "@/components/site/Footer";
-import { CtaBand } from "@/components/site/CtaBand";
+import { SitePage } from "@/components/storefront/SitePage";
+import { Arrow } from "@/components/storefront/StorefrontParts";
+import s from "@/components/storefront/storefront.module.css";
 import { SectionSlug } from "@/components/site/SectionSlug";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Reveal, StaggerGroup } from "@/components/ui/Reveal";
@@ -65,8 +65,16 @@ export function SubscriptionVsArticle({ page }: { page: SubscriptionVsPage }) {
     <>
       <JsonLd data={breadcrumbLd} />
       <JsonLd data={faqLd} />
-      <Navbar />
-      <main className="flex-1">
+      <SitePage
+        variant="reading"
+        demoHref="/subscription#demo"
+        close={{
+          title: <>See the {page.h1} in the table, then <em>decide.</em></>,
+          body: "Free for new installs, 0% of renewals, and a short list of things we do not do. One App Store review. If that is not enough proof, use the other column.",
+          primary: <a className={s.button} href={subscriptionApp.installUrl}>Install free on Shopify <Arrow /></a>,
+          secondary: <Link className={s.button} href="/subscription/compare">All subscription apps <Arrow /></Link>,
+        }}
+      >
         <section className="paper-wash grain grain-soft relative overflow-hidden">
           <div className="mx-auto max-w-7xl px-6 pt-28 pb-12 sm:px-8 sm:pt-32 sm:pb-16 lg:px-10">
             <nav aria-label="Breadcrumb" className="enter-fade-rise" style={{ animationDelay: "60ms" }}>
@@ -310,16 +318,7 @@ export function SubscriptionVsArticle({ page }: { page: SubscriptionVsPage }) {
           </div>
         </section>
 
-        <CtaBand
-          headline={`See the ${page.h1} in the table, then decide`}
-          body="Free for new installs, 0% of renewals, and a short list of things we do not do. One App Store review. If that is not enough proof, use the other column."
-          primaryHref={subscriptionApp.installUrl}
-          secondaryLabel="All subscription apps"
-          secondaryHref="/subscription/compare"
-          from="paper"
-        />
-      </main>
-      <Footer />
+      </SitePage>
     </>
   );
 }

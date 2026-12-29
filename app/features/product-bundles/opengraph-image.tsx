@@ -5,5 +5,5 @@ export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 export default function Image() {
-  return brandOgImage("Every way to bundle, in one app");
+  return brandOgImage("Build and test Shopify bundles.");
 }
