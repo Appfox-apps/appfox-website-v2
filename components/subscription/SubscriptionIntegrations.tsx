@@ -115,7 +115,7 @@ export function SubscriptionIntegrations() {
           />
         </Reveal>
         <Reveal>
-          <h2 className="mt-8 max-w-3xl">Subscriptions that plug into your stack.</h2>
+          <h1 className="mt-8 max-w-3xl">Subscriptions that plug into your stack.</h1>
         </Reveal>
         <Reveal delay={80}>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink-500">

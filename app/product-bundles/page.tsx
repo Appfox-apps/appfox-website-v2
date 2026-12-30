@@ -1,17 +1,17 @@
 import type { Metadata } from "next";
 import { Navbar } from "@/components/site/Navbar";
 import { Footer } from "@/components/site/Footer";
-import { CtaBand } from "@/components/site/CtaBand";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 import { getApp } from "@/data/apps";
-import { BundlesHero } from "@/components/bundles/BundlesHero";
-import { BundlesFeatures } from "@/components/bundles/BundlesFeatures";
-import { BundlesHowItWorks } from "@/components/bundles/BundlesHowItWorks";
-import { BundlesPricing } from "@/components/bundles/BundlesPricing";
-import { BundlesFaq, bundlesFaqs } from "@/components/bundles/BundlesFaq";
-import { BundlesCompare } from "@/components/bundles/BundlesCompare";
+import { bundlesFaqs } from "@/components/bundles/BundlesFaq";
+import { LivingRoot } from "@/components/story/LivingRoot";
+import { PriceTag } from "@/components/story/PriceTag";
+import { Questions } from "@/components/story/Questions";
+import { ReadList } from "@/components/story/ReadList";
+import { StepAgain } from "@/components/story/StepAgain";
+import { Counter, GoOnFillIt, LooksLikeYou, SoapGetsLonely, SoldOut } from "@/components/story/bundles/scenes";
 
 const bundlesApp = getApp("product-bundles")!;
 
@@ -69,22 +69,39 @@ export default function ProductBundlesPage() {
       <JsonLd data={softwareApplicationJsonLd} />
       <JsonLd data={faqJsonLd} />
       <Navbar />
-      <main className="flex-1">
-        <BundlesHero />
-        <BundlesFeatures />
-        <BundlesHowItWorks />
-        <BundlesPricing />
-        <BundlesFaq />
-        <BundlesCompare />
-        <CtaBand
-          headline="Turn one item into three, and three into five"
-          body="Install Appfox Product Bundles and create your first bundle in about 5 minutes. The app is free for now, with every feature included."
-          primaryHref={bundlesApp.installUrl}
-          secondaryLabel="Compare alternatives"
-          secondaryHref="/product-bundles/compare"
-          from="paper"
+      <LivingRoot>
+        <Counter />
+        <SoapGetsLonely />
+        <GoOnFillIt />
+        <LooksLikeYou />
+        <SoldOut />
+        <PriceTag text="Unlimited bundles, every type, A/B tests and analytics. No card. We say “for now” because it’s true.">
+          <a href={bundlesApp.installUrl} className="btn-primary btn-big">
+            Install Product Bundles
+          </a>
+        </PriceTag>
+        <Questions items={bundlesFaqs}>
+          <ReadList
+            title="Rather compare first?"
+            links={[
+              { href: "/product-bundles/compare", label: "Product Bundles next to five other bundle apps" },
+              { href: "/features/product-bundles", label: "Every feature, listed" },
+              { href: "/blog/how-to-create-mix-and-match-bundles-on-shopify", label: "How to create mix-and-match bundles on Shopify" },
+            ]}
+          />
+        </Questions>
+        <StepAgain
+          headline="Will that be everything?"
+          signWas="Anything to go with that?"
+          long
+          text="Ask it on your product page."
+          action={
+            <a href={bundlesApp.installUrl} className="btn-primary btn-big">
+              Install Product Bundles
+            </a>
+          }
         />
-      </main>
+      </LivingRoot>
       <Footer />
     </>
   );

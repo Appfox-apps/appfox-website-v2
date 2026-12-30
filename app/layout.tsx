@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Bowlby_One, Geist, Geist_Mono } from "next/font/google";
 import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
 import { site } from "@/lib/site";
@@ -7,6 +7,7 @@ import { isAppHidden } from "@/lib/visibility";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { CrispChat } from "@/components/site/CrispChat";
 import "./globals.css";
+import "./story.css";
 
 const geist = Geist({
   variable: "--font-geist",
@@ -15,6 +16,13 @@ const geist = Geist({
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
+  subsets: ["latin"],
+});
+
+/** Painted on the shop door: headlines only, never running text. */
+const bowlby = Bowlby_One({
+  variable: "--font-bowlby",
+  weight: "400",
   subsets: ["latin"],
 });
 
@@ -83,7 +91,7 @@ export default function RootLayout({
       lang="en"
       // the inline head script adds .js before hydration - expected mismatch
       suppressHydrationWarning
-      className={`${geist.variable} ${geistMono.variable} h-full`}
+      className={`${geist.variable} ${geistMono.variable} ${bowlby.variable} h-full`}
     >
       <head>
         {/* Gate hidden pre-animation states behind html.js so content is

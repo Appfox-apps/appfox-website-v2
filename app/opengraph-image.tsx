@@ -1,9 +1,9 @@
-import { brandOgImage } from "@/lib/og";
+import { pictureOgImage } from "@/lib/og";
 
-export const alt = "Appfox - Grow revenue from every order";
+export const alt = "Come back soon. Appfox makes two free Shopify apps, for bundles and subscriptions";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 export default function Image() {
-  return brandOgImage("Grow revenue from every order");
+  return pictureOgImage("home");
 }

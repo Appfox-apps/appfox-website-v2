@@ -1,4 +1,4 @@
-/** Appfox wordmark - bold Hanken Grotesk with the violet full-stop after the x. */
+/** Appfox wordmark - bold Geist with the violet full-stop after the x. */
 export function Wordmark({
   className = "text-2xl",
   onNight = false,
@@ -8,7 +8,7 @@ export function Wordmark({
 }) {
   return (
     <span
-      className={`font-display font-[750] tracking-[-0.02em] ${
+      className={`font-sans font-[750] tracking-[-0.02em] ${
         onNight ? "text-cream-on-night" : "text-ink-900"
       } ${className}`}
     >

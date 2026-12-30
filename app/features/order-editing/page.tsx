@@ -24,7 +24,7 @@ export default function OrderEditingFeaturesPage() {
   return (
     <>
       <Navbar />
-      <main className="flex-1">
+      <main id="main" className="flex-1">
         {/* ── Compact cream hero ─────────────────────────────── */}
         <section className="paper-wash relative overflow-hidden">
           <div className="mx-auto max-w-7xl px-6 pt-36 pb-16 sm:px-8 lg:px-10">

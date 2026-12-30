@@ -110,7 +110,7 @@ export function BlogSearch({ posts }: { posts: BlogSearchPost[] }) {
                         {post.readingMinutes} min read
                       </span>
                     </div>
-                    <h2 className="mt-4 text-[1.375rem] leading-snug text-ink-900 transition-colors duration-200 group-hover:text-brand-700">
+                    <h2 className="quiet-h mt-4 text-[1.375rem] leading-snug text-ink-900 transition-colors duration-200 group-hover:text-brand-700">
                       {post.title}
                     </h2>
                     <p className="mt-3 text-[0.9375rem] leading-relaxed text-ink-700">
@@ -135,7 +135,7 @@ export function BlogSearch({ posts }: { posts: BlogSearchPost[] }) {
         </StaggerGroup>
       ) : (
         <div className="card mt-8 px-6 py-12 text-center sm:px-8">
-          <h2 className="text-[1.5rem] text-ink-900">No articles found</h2>
+          <h2 className="quiet-h text-[1.5rem] text-ink-900">No articles found</h2>
           <p className="mt-2 text-ink-600">
             Try a broader topic, product name, or publication date.
           </p>

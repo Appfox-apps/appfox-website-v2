@@ -88,7 +88,7 @@ export default function SubscriptionPricingPage() {
   return (
     <>
       <Navbar />
-      <main className="flex-1">
+      <main id="main" className="flex-1">
         <JsonLd data={faqJsonLd} />
 
         {/* ── Cream hero ── */}
