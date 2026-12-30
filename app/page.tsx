@@ -1,3 +1,4 @@
+import { Storefront } from "@/components/storefront/Storefront";
 import { Navbar } from "@/components/site/Navbar";
 import { Footer } from "@/components/site/Footer";
 import { CtaBand } from "@/components/site/CtaBand";
@@ -11,7 +12,15 @@ import { WhyAppfox } from "@/components/brand/WhyAppfox";
 import { BrandReading } from "@/components/brand/BrandReading";
 import type { Metadata } from "next";
 
+// Preserve the catalog homepage when the set of published apps changes.
+const showStorefront = publicApps.length === 2 &&
+  isAppPublic("subscription") && isAppPublic("product-bundles");
+
 export const metadata: Metadata = {
+  ...(showStorefront && {
+    title: { absolute: "Appfox – Product bundles and subscriptions for Shopify" },
+    description: "Let shoppers mix and match products, subscribe to their favorites and skip a delivery with Appfox apps for Shopify.",
+  }),
   other: {
     "business-profile-verification": "xsjxKm1f23VH0o2hthOFPxUL6E8g-kF9oaAgKOSOXyw",
   },
@@ -31,6 +40,15 @@ const appListJsonLd = {
 };
 
 export default function Home() {
+  if (showStorefront) {
+    return (
+      <>
+        <JsonLd data={appListJsonLd} />
+        <Storefront />
+      </>
+    );
+  }
+
   return (
     <>
       <JsonLd data={appListJsonLd} />

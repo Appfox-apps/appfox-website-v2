@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { Navbar } from "@/components/site/Navbar";
-import { Footer } from "@/components/site/Footer";
-import { CtaBand } from "@/components/site/CtaBand";
+import { SitePage } from "@/components/storefront/SitePage";
+import { Arrow } from "@/components/storefront/StorefrontParts";
+import s from "@/components/storefront/storefront.module.css";
 import { SectionSlug } from "@/components/site/SectionSlug";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Reveal, StaggerGroup } from "@/components/ui/Reveal";
@@ -95,8 +95,40 @@ export default async function BlogPostPage({
     <>
       <JsonLd data={breadcrumbLd} />
       <JsonLd data={postLd} />
-      <Navbar />
-      <main className="flex-1">
+      <SitePage
+        variant="reading"
+        close={{
+          title: showOrderEditing
+            ? <>Let customers edit their <em>own orders.</em></>
+            : closerApp?.slug === "product-bundles"
+              ? <>Install free, start <em>bundling.</em></>
+              : <>Recurring revenue, without the recurring <em>admin.</em></>,
+          body: showOrderEditing
+            ? "Free plan up to 50 edits per month. 5-minute setup. No card required."
+            : closerApp?.slug === "product-bundles"
+              ? "Free for now, with every feature included: unlimited bundles, all bundle types, and full analytics."
+              : "Install free, drop the widget on your product pages, and let auto-renewal do the collecting. Free for now, with every feature included.",
+          primary: (
+            <a className={s.button} href={closerApp?.installUrl ?? "/apps"}>
+              Install free on Shopify <Arrow />
+            </a>
+          ),
+          secondary: (
+            <Link
+              className={s.button}
+              href={
+                showOrderEditing
+                  ? "/pricing/order-editing"
+                  : closerApp?.slug === "product-bundles"
+                    ? "/pricing/product-bundles"
+                    : "/pricing/subscription"
+              }
+            >
+              See pricing <Arrow />
+            </Link>
+          ),
+        }}
+      >
         {/* ── Compact cream hero ───────────────────────────── */}
         <section className="paper-wash grain grain-soft relative overflow-hidden">
           <div className="mx-auto max-w-7xl px-6 pt-28 pb-12 sm:px-8 sm:pt-32 sm:pb-16 lg:px-10">
@@ -223,34 +255,7 @@ export default async function BlogPostPage({
         ) : null}
 
         {/* Final CTA - previous section is light paper */}
-        <CtaBand
-          headline={
-            showOrderEditing
-              ? "Let customers edit their own orders"
-              : closerApp?.slug === "product-bundles"
-                ? "Install free, start bundling"
-                : "Recurring revenue, without the recurring admin"
-          }
-          body={
-            showOrderEditing
-              ? "Free plan up to 50 edits per month. 5-minute setup. No card required."
-              : closerApp?.slug === "product-bundles"
-                ? "Free for now, with every feature included: unlimited bundles, all bundle types, and full analytics. Setup takes about 5 minutes."
-                : "Install free, drop the widget on your product pages, and let auto-renewal do the collecting. Free for now, with every feature included."
-          }
-          primaryHref={showOrderEditing ? undefined : closerApp?.installUrl}
-          secondaryLabel={showOrderEditing ? "Compare plans" : "See pricing"}
-          secondaryHref={
-            showOrderEditing
-              ? "/pricing/order-editing"
-              : closerApp?.slug === "product-bundles"
-                ? "/pricing/product-bundles"
-                : "/pricing/subscription"
-          }
-          from="paper"
-        />
-      </main>
-      <Footer />
+      </SitePage>
     </>
   );
 }

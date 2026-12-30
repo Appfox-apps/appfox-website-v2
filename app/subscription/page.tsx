@@ -1,17 +1,15 @@
+import Link from "next/link";
+import { Arrow, Product } from "@/components/storefront/StorefrontParts";
+import { GuideLink, ProductPage } from "@/components/storefront/ProductPage";
+import p from "@/components/storefront/product.module.css";
+import s from "@/components/storefront/storefront.module.css";
+import { SubscriptionDemo } from "@/components/storefront/SubscriptionDemo";
+import { subscriptionFaqs } from "@/components/subscription/SubscriptionFaq";
 import type { Metadata } from "next";
-import { Navbar } from "@/components/site/Navbar";
-import { Footer } from "@/components/site/Footer";
-import { CtaBand } from "@/components/site/CtaBand";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 import { getApp } from "@/data/apps";
-import { isAppPublic } from "@/lib/visibility";
-import { SubscriptionHero } from "@/components/subscription/SubscriptionHero";
-import { SubscriptionFeatures } from "@/components/subscription/SubscriptionFeatures";
-import { SubscriptionHowItWorks } from "@/components/subscription/SubscriptionHowItWorks";
-import { SubscriptionPricing } from "@/components/subscription/SubscriptionPricing";
-import { SubscriptionFaq, subscriptionFaqs } from "@/components/subscription/SubscriptionFaq";
 
 const subscriptionApp = getApp("subscription")!;
 
@@ -71,23 +69,34 @@ export default function SubscriptionPage() {
     <>
       <JsonLd data={softwareApplicationJsonLd} />
       <JsonLd data={faqJsonLd} />
-      <Navbar />
-      <main className="flex-1">
-        <SubscriptionHero />
-        <SubscriptionFeatures />
-        <SubscriptionHowItWorks />
-        <SubscriptionPricing />
-        <SubscriptionFaq />
-        <CtaBand
-          headline="Recurring revenue, without the recurring admin"
-          body="Install free, drop the widget on your product pages, and let auto-renewal do the collecting. Your subscribers manage themselves - you just ship."
-          primaryHref={subscriptionApp.installUrl}
-          secondaryLabel={isAppPublic("order-editing") ? "Meet Order Editing" : undefined}
-          secondaryHref={isAppPublic("order-editing") ? "/order-editing" : undefined}
-          from="sunken"
-        />
-      </main>
-      <Footer />
+      <ProductPage
+        app={subscriptionApp}
+        title={<>Sell subscriptions <br />on <em>Shopify.</em></>}
+        description="Shoppers choose when to restock. They can pause or swap products. Shopify handles repeat payments."
+        faqs={subscriptionFaqs}
+        closing={<>What do your regulars <em>run out of?</em></>}
+        invitation="Start with the product they keep coming back for. Appfox Subscription is free for now, with no cap on active subscriptions."
+      >
+        <SubscriptionDemo>
+          <section id="how-it-works" className={p.row} data-sky="#ffe2cd">
+            <div>
+              <p className={s.kicker}>How it works</p>
+              <h2>One checkout starts the <em>routine.</em></h2>
+              <p>Choose your products and add the subscription widget to your theme. Customers pay through Shopify Checkout. Shopify bills them automatically on the schedule they chose.</p>
+              <GuideLink app={subscriptionApp} />
+            </div>
+            <div className={s.cans} role="img" aria-label="Lime soda arrives on a regular schedule">
+              <Product name="lime" /><Product name="lime" /><Product name="lime" />
+            </div>
+          </section>
+        </SubscriptionDemo>
+        <section id="features" className={p.lesson} data-sky="#e9f5cf">
+          <h2>A declined card gets <em>another try.</em></h2>
+          <p>Appfox tries the charge again. A reminder gives your customer a chance to update their card.</p>
+          <Link className={p.link} href="/features/subscription">See all features <Arrow /></Link>
+          <Link className={p.link} href="/subscription/integrations">Integrations <Arrow /></Link>
+        </section>
+      </ProductPage>
     </>
   );
 }

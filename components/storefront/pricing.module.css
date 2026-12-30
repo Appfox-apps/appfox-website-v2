@@ -1,0 +1,128 @@
+.pricing .intro h1.bundles { font-size: min(5.63vw, 86px); }
+.pricing .intro h1.subscription { font-size: min(4.56vw, 70px); }
+.art { position: relative; container-type: inline-size; }
+.tag {
+  position: absolute;
+  bottom: 1%;
+  right: 2%;
+  width: 29%;
+  color: var(--violet);
+  rotate: 14deg;
+  transform-origin: 50% 12%;
+  filter: drop-shadow(0 10px 9px #38204840);
+  pointer-events: none;
+}
+.tag span {
+  position: absolute;
+  inset: 46% 0 auto;
+  text-align: center;
+  color: white;
+  font-size: 13cqw;
+  line-height: 1;
+  font-weight: 650;
+  letter-spacing: -.07em;
+}
+.tag::after {
+  content: "";
+  position: absolute;
+  inset: 82% 22% 11%;
+  background: repeating-linear-gradient(to right, white 0 2px, transparent 2px 3px, white 3px 4px, transparent 4px 6px, white 6px 10px, transparent 10px 13px);
+}
+.example { width: min(86%, 1320px); margin: auto; }
+.example h2 { font-size: clamp(48px, 5.25vw, 82px); }
+.receipt h3 { font-size: 1.45em; letter-spacing: -.055em; }
+.pricing .receipt p:not(:first-child) { margin-top: 6px; font-size: .94em; }
+.receipt fieldset {
+  min-width: 0;
+  padding: 0 0 28px;
+  margin: 28px 0;
+  border-bottom: 1px dashed #19162255;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.receipt legend { margin-bottom: 10px; }
+.receipt label { position: relative; }
+.receipt input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.receipt label span {
+  display: grid;
+  place-items: center;
+  min-height: 48px;
+  border: 1px solid #19162255;
+  border-radius: 12px;
+}
+.receipt input:checked + span { background: var(--violet); border-color: var(--violet); color: white; }
+.receipt input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 2px; }
+.receipt [role=status] div {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.receipt [role=status] div + div {
+  margin-top: 16px;
+  font-size: 1.35em;
+  color: var(--violet);
+  font-weight: 650;
+}
+.list li {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  padding-block: 14px;
+  font-size: clamp(17px, 1.35vw, 21px);
+  letter-spacing: -.025em;
+  line-height: 1.35;
+}
+.list li:first-child { padding-top: 0; }
+.list li + li { border-top: 1px solid #1916221f; }
+.list li::before {
+  content: "";
+  width: 15px;
+  height: 9px;
+  flex: none;
+  border: solid var(--violet);
+  border-width: 0 0 2px 2px;
+  transform: translateY(-3px) rotate(-45deg);
+}
+.links {
+  border-top: 1px solid #19162233;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px 28px;
+  flex-wrap: wrap;
+  padding-top: 32px;
+}
+.links a { display: inline-flex; align-items: center; gap: 8px; font-size: 18px; min-height: 44px; font-weight: 580; }
+.links a:hover { color: var(--violet); }
+.links svg { rotate: -40deg; }
+@media (prefers-reduced-motion: no-preference) {
+  .tag { animation: sway 5s ease-in-out infinite alternate; }
+  .receipt [role=status] div:first-child strong { animation: total .28s ease-out; }
+}
+@keyframes sway { from { rotate: 11deg; } to { rotate: 18deg; } }
+@keyframes total { from { opacity: .55; transform: translateY(5px); } }
+@media (forced-colors: active) {
+  .receipt input:checked + span { outline: 3px solid Highlight; }
+}
+@media (max-width: 850px) and (min-height: 511px), (max-width: 739px) {
+  .pricing .intro h1.bundles { font-size: 11.9vw; }
+  .pricing .intro h1.subscription { font-size: 9.65vw; }
+  .art { width: min(94%, 500px); margin: auto; }
+  .example { width: 90%; }
+  .links { flex-direction: column; align-items: start; }
+}
+@media (max-width: 480px) {
+  .pricing .intro > div:first-child > div a { padding-inline: 10px; }
+  .example h2 { font-size: 11.5vw; }
+}
+
+@media (max-width: 355px) {
+  .pricing .intro > div:first-child > div svg { display: none; }
+  .pricing .intro > div:first-child > div a { padding-inline: 9px; }
+}
+@media (min-width: 740px) and (max-height: 510px) {
+  .art { width: min(100%, 74svh); margin-inline: auto; }
+  .pricing .intro { padding-block: 0 12px; }
+  .intro > div:first-child > p:first-child { margin-bottom: 10px; }
+}

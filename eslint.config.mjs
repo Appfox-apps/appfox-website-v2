@@ -12,6 +12,7 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    "public/kit/living.js", // Bundled third-party motion engine.
   ]),
 ]);
 
