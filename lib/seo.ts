@@ -115,6 +115,12 @@ export const routeMeta = {
       : "Guides and playbooks on self-service order editing, cutting support tickets, and post-purchase upsells for Shopify stores. Practical, no fluff.",
     path: "/blog",
   }),
+  partners: pageMetadata({
+    title: "Recommended Partner Apps for Shopify",
+    description:
+      "Shopify apps Appfox recommends from partner studios, including Rondo Search & Filter and Rondo Appointments & Events from Pepin Studio.",
+    path: "/partners",
+  }),
   privacy: pageMetadata({
     title: "Privacy Policy",
     description: isAppHidden("order-editing")

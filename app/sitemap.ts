@@ -12,7 +12,7 @@ import { isAppPublic } from "@/lib/visibility";
  * Bump when marketing content meaningfully changes. A perpetually-fresh
  * build-time date would teach crawlers to ignore lastModified entirely.
  */
-const CONTENT_UPDATED = new Date("2026-10-10");
+const CONTENT_UPDATED = new Date("2026-12-30");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = CONTENT_UPDATED;
@@ -36,6 +36,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${site.url}/pricing/product-bundles`, lastModified, changeFrequency: "monthly", priority: 0.9 },
     { url: `${site.url}/vs`, lastModified, changeFrequency: "monthly", priority: 0.8 },
     { url: `${site.url}/blog`, lastModified, changeFrequency: "weekly", priority: 0.7 },
+    { url: `${site.url}/partners`, lastModified, changeFrequency: "monthly", priority: 0.6 },
     { url: `${site.url}/privacy`, lastModified, changeFrequency: "yearly", priority: 0.2 },
     { url: `${site.url}/terms`, lastModified, changeFrequency: "yearly", priority: 0.2 },
   ];

@@ -174,6 +174,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/partners" className="hover:text-cream-on-night transition-colors duration-700">
+                  Partners
+                </Link>
+              </li>
+              <li>
                 <a
                   href={`mailto:${site.supportEmail}`}
                   className="hover:text-cream-on-night transition-colors duration-700"
